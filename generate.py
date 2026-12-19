@@ -14,6 +14,12 @@ Použití:
   python generate.py --only <model_id>  jen jeden model
   python generate.py --list deepseek    vypíše modely na OpenRouteru podle filtru
 
+Pokusy useknuté limitem tokenů (no_svg + finish_reason "length") se podle
+pravidla testu opakují s vyšším limitem, stejně pro všechny modely:
+  python generate.py --retry-truncated --max-tokens 32000 --estimate   kolik to max. bude stát
+  python generate.py --retry-truncated --max-tokens 32000              spustí opakování
+Původní useknutý pokus zůstane v manifestu (truncated_attempts) i v raw/.
+
 Jen standardní knihovna, nic se neinstaluje.
 """
 
@@ -151,11 +157,11 @@ def cmd_check():
     print("\nVšechna ID existují. Generování spustíš příkazem: python generate.py")
 
 
-def call_model(key, model_id):
+def call_model(key, model_id, max_tokens):
     body = {
         "model": model_id,
         "messages": [{"role": "user", "content": PROMPT}],
-        "max_tokens": MAX_TOKENS,
+        "max_tokens": max_tokens,
         "usage": {"include": True},   # OpenRouter vrátí i cenu pokusu
     }
     delay = 5
@@ -179,7 +185,42 @@ def call_model(key, model_id):
             raise RuntimeError(f"síťová chyba: {e}") from None
 
 
-def cmd_generate(only=None):
+def is_truncated(rec):
+    return rec["status"] == "no_svg" and rec.get("finish_reason") == "length"
+
+
+def pending_attempts(models, man, retry_truncated):
+    """Pokusy, které by generování teď spustilo."""
+    out = []
+    for m in models:
+        for run in range(1, RUNS + 1):
+            prev = man["attempts"].get(f"{m['id']}#{run}")
+            done = prev and prev["status"] in ("ok", "invalid_xml", "no_svg")
+            if not done or (retry_truncated and is_truncated(prev)):
+                out.append((m, run))
+    return out
+
+
+def cmd_estimate(only, max_tokens, retry_truncated):
+    models = load_models()
+    if only:
+        models = [m for m in models if m["id"] == only]
+    man = load_manifest()
+    spent = sum(float(a.get("cost_usd") or 0) for a in man["attempts"].values())
+    spent += sum(float(t.get("cost_usd") or 0) for a in man["attempts"].values()
+                 for t in a.get("truncated_attempts", []))
+    cat = fetch_catalog()
+    total = 0.0
+    for m, run in pending_attempts(models, man, retry_truncated):
+        p = cat.get(m["id"], {}).get("pricing", {})
+        worst = float(p.get("prompt", 0)) * 200 + float(p.get("completion", 0)) * max_tokens
+        total += worst
+        print(f"  {m['id']:40s} run{run}: max ${worst:.2f}")
+    print(f"\nNejhorší případ pro tyto pokusy: ${total:.2f} (při {max_tokens} tokenech na odpověď)")
+    print(f"Dosud utraceno podle manifestu: ${spent:.2f}")
+
+
+def cmd_generate(only=None, max_tokens=MAX_TOKENS, retry_truncated=False):
     load_env()
     key = os.environ.get("OPENROUTER_API_KEY")
     if not key:
@@ -205,16 +246,36 @@ def cmd_generate(only=None):
         for run in range(1, RUNS + 1):
             rec_key = f"{mid}#{run}"
             prev = man["attempts"].get(rec_key)
-            if prev and prev["status"] in ("ok", "invalid_xml", "no_svg"):
+            redo = retry_truncated and prev and is_truncated(prev)
+            if prev and prev["status"] in ("ok", "invalid_xml", "no_svg") and not redo:
                 print(f"   run{run}: hotovo dřív ({prev['status']}), přeskakuji")
                 continue
 
-            print(f"   run{run}: generuji…", flush=True)
-            t0 = time.time()
             rec = {"model": mid, "label": m.get("label", mid), "run": run,
+                   "max_tokens": max_tokens,
                    "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+            if redo:
+                # useknutý pokus: zopakovat s vyšším limitem, ale původní zachovat v záznamu
+                old_limit = prev.get("max_tokens", MAX_TOKENS)
+                if max_tokens <= old_limit:
+                    sys.exit(f"Pro --retry-truncated nastav --max-tokens vyšší než {old_limit}.")
+                history = prev.get("truncated_attempts", [])
+                history.append({k: prev.get(k) for k in
+                                ("max_tokens", "completion_tokens", "cost_usd",
+                                 "provider", "seconds", "timestamp")})
+                history[-1]["max_tokens"] = old_limit
+                rec["truncated_attempts"] = history
+                old_raw = raw_dir / f"run{run}.json"
+                if old_raw.exists():
+                    old_raw.replace(raw_dir / f"run{run}.truncated-{old_limit}.json")
+                print(f"   run{run}: useknutý při {old_limit} tokenech, opakuji s {max_tokens}…",
+                      flush=True)
+            else:
+                print(f"   run{run}: generuji…", flush=True)
+
+            t0 = time.time()
             try:
-                resp = call_model(key, mid)
+                resp = call_model(key, mid, max_tokens)
             except RuntimeError as e:
                 rec.update(status="error", error=str(e), seconds=round(time.time() - t0, 1))
                 man["attempts"][rec_key] = rec
@@ -262,14 +323,23 @@ def main():
     ap.add_argument("--list", nargs="?", const="", metavar="FILTR",
                     help="vypíše modely na OpenRouteru (volitelně s filtrem)")
     ap.add_argument("--only", metavar="MODEL_ID", help="vygeneruje jen jeden model")
+    ap.add_argument("--max-tokens", type=int, default=MAX_TOKENS,
+                    help=f"limit tokenů na odpověď (výchozí {MAX_TOKENS})")
+    ap.add_argument("--retry-truncated", action="store_true",
+                    help="zopakuje pokusy useknuté limitem (no_svg + finish_reason=length); "
+                         "vyžaduje vyšší --max-tokens")
+    ap.add_argument("--estimate", action="store_true",
+                    help="spočítá nejhorší možnou cenu pokusů, které by se teď spustily (zdarma)")
     args = ap.parse_args()
 
     if args.list is not None:
         cmd_list(args.list)
     elif args.check:
         cmd_check()
+    elif args.estimate:
+        cmd_estimate(args.only, args.max_tokens, args.retry_truncated)
     else:
-        cmd_generate(args.only)
+        cmd_generate(args.only, args.max_tokens, args.retry_truncated)
 
 
 if __name__ == "__main__":
