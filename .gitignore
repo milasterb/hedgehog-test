@@ -1,0 +1,11 @@
+# tajné
+.env
+
+# přiřazení anonymních ID k modelům — commitnout až po dohodnocení
+review/key.json
+
+# celé odpovědi API (velké, hlavně u reasoning modelů)
+raw/
+
+__pycache__/
+.DS_Store
