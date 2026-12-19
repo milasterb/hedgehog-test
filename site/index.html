@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ježkův test: jak AI modely kreslí ježka, který pájí Arduino</title>
+<meta name="description" content="Benchmark jazykových modelů ve stylu pelikána na kole: SVG ježka, který pájí součástky na Arduino. Hodnoceno naslepo, tři pokusy na model.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f6f7f5;
+    --sheet: #ffffff;
+    --ink: #17212b;
+    --muted: #5f6b76;
+    --rule: #2e5a86;
+    --hair: #cfd5da;
+    --led: #f08c00;
+    --led-glow: rgba(240, 140, 0, .35);
+    --led-off: #e2e5e7;
+    --zero: #b23a2a;
+    --narrow: "wdth" 66;
+    --step--1: .8125rem;
+    --step-0: 1rem;
+    --step-1: 1.25rem;
+    --step-2: 1.75rem;
+    --step-4: clamp(3rem, 8vw, 5.75rem);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: "Archivo", system-ui, sans-serif; font-size: var(--step-0); line-height: 1.55;
+    font-variation-settings: "wdth" 100;
+  }
+  a { color: var(--rule); text-underline-offset: 2px; }
+  a:focus-visible, button:focus-visible, tr:focus-visible { outline: 2px solid var(--rule); outline-offset: 2px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* hlavička jako záhlaví katalogového listu */
+  .doc-head {
+    border-bottom: 3px solid var(--ink);
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+    padding: 18px 0 8px; font-size: var(--step--1); color: var(--muted);
+  }
+  .doc-head strong { color: var(--ink); font-weight: 650; }
+
+  .title-block {
+    display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 48px;
+    padding: 40px 0 44px; border-bottom: 1px solid var(--ink);
+  }
+  h1 {
+    font-size: var(--step-4); line-height: .92; margin: 0 0 20px; font-weight: 800;
+    font-variation-settings: var(--narrow); letter-spacing: -.01em;
+  }
+  .lede { font-size: var(--step-1); line-height: 1.45; max-width: 34em; margin: 0 0 16px; }
+  .prompt {
+    margin: 22px 0 0; padding: 14px 18px; border-left: 3px solid var(--led); background: var(--sheet);
+    font-size: var(--step-1); line-height: 1.4;
+  }
+  .prompt span { display: block; font-size: var(--step--1); color: var(--muted); margin-bottom: 4px; }
+
+  .conditions { align-self: start; }
+  h2 {
+    font-size: var(--step-2); line-height: 1.1; margin: 0 0 14px; font-weight: 750;
+    font-variation-settings: var(--narrow);
+  }
+  h3 {
+    font-size: var(--step-1); margin: 0; font-weight: 700; font-variation-settings: "wdth" 80;
+  }
+  .kv { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+  .kv th, .kv td { text-align: left; padding: 7px 0; border-bottom: 1px solid var(--hair); vertical-align: top; }
+  .kv th { font-weight: 500; color: var(--muted); width: 46%; padding-right: 12px; }
+  .kv td { font-variant-numeric: tabular-nums; }
+
+  section { padding: 44px 0; border-bottom: 1px solid var(--ink); }
+  .section-intro { color: var(--muted); max-width: 40em; margin: -4px 0 22px; }
+
+  /* tabulka pořadí */
+  .ranking { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .ranking th {
+    text-align: left; font-weight: 600; font-size: var(--step--1); color: var(--muted);
+    padding: 0 12px 8px 0; border-bottom: 2px solid var(--ink);
+  }
+  .ranking td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--hair); vertical-align: middle; }
+  .ranking tbody tr { cursor: pointer; }
+  .ranking tbody tr:hover td { background: #eef1f3; }
+  .ranking .pos { width: 44px; font-size: var(--step-1); font-weight: 700; font-variation-settings: var(--narrow); }
+  .ranking .model { font-weight: 600; }
+  .ranking .num { text-align: right; white-space: nowrap; }
+  .ranking .runs { white-space: nowrap; color: var(--muted); }
+  .ranking .runs b { color: var(--ink); font-weight: 600; }
+  .ranking .runs .x { color: var(--zero); }
+  .score-cell { display: flex; align-items: center; gap: 14px; }
+  .score-val { font-weight: 700; min-width: 3.2em; font-size: 1.0625rem; }
+  .score-val small { font-weight: 400; color: var(--muted); font-size: var(--step--1); }
+
+  /* LED bargraf: 12 segmentů = 12 bodů */
+  .bar { display: inline-grid; grid-template-columns: repeat(12, 1fr); gap: 3px; width: 228px; flex: none; }
+  .bar i {
+    display: block; height: 16px; border-radius: 1.5px; background: var(--led-off);
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.05);
+  }
+  .bar i.on { background: var(--led); box-shadow: 0 0 6px var(--led-glow), inset 0 1px 0 rgba(255,255,255,.35); }
+  .bar i.half { background: linear-gradient(90deg, var(--led) 50%, var(--led-off) 50%); }
+  .bar.small { width: 120px; gap: 2px; }
+  .bar.small i { height: 9px; }
+
+  /* obrázky modelů */
+  .figure {
+    display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px;
+    padding: 36px 0; border-bottom: 1px solid var(--hair);
+  }
+  .figure:last-child { border-bottom: 0; padding-bottom: 0; }
+  .fig-head { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .fig-head .fig-no { color: var(--muted); font-size: .9375rem; }
+  .fig-head .fig-score { margin-left: auto; color: var(--muted); font-size: .9375rem; }
+  .fig-head .fig-score b { color: var(--ink); font-size: var(--step-1); font-variation-settings: var(--narrow); }
+  .plate {
+    background: var(--sheet); border: 1px solid var(--hair); aspect-ratio: 4 / 3;
+    display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+  }
+  .plate img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .plate .void { color: var(--muted); text-align: center; padding: 24px; max-width: 26em; }
+  .plate .void b { display: block; color: var(--zero); font-size: var(--step-1); margin-bottom: 6px;
+                   font-variation-settings: var(--narrow); }
+  .caption { font-size: var(--step--1); color: var(--muted); margin-top: 8px; }
+
+  .attempts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+  .attempt {
+    font: inherit; color: inherit; text-align: left; background: var(--sheet); border: 1px solid var(--hair);
+    padding: 0; cursor: pointer; display: flex; flex-direction: column;
+  }
+  .attempt .thumb { aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .attempt .thumb img { width: 100%; height: 100%; object-fit: contain; }
+  .attempt .thumb .nil { color: var(--zero); font-size: 1.5rem; font-variation-settings: var(--narrow); }
+  .attempt .meta { padding: 6px 8px; border-top: 1px solid var(--hair); font-size: var(--step--1);
+                   display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+  .attempt .meta b { font-weight: 700; }
+  .attempt[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .attempt:hover { border-color: var(--muted); }
+
+  .crit { width: 100%; border-collapse: collapse; font-size: .9375rem; font-variant-numeric: tabular-nums; }
+  .crit td { padding: 5px 0; border-bottom: 1px solid var(--hair); }
+  .crit td:last-child { text-align: right; width: 3em; font-weight: 600; }
+  .crit .pips { display: inline-flex; gap: 3px; margin-right: 8px; vertical-align: middle; }
+  .crit .pips i { width: 9px; height: 9px; border-radius: 50%; background: var(--led-off); }
+  .crit .pips i.on { background: var(--led); }
+  .note { margin: 14px 0 0; font-size: .9375rem; line-height: 1.5; }
+  .note::before { content: "Poznámka hodnotitele: "; color: var(--muted); }
+  .stats { margin-top: 14px; font-size: var(--step--1); color: var(--muted); }
+
+  .method { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
+  .method p { margin: 0 0 12px; max-width: 36em; }
+  .method ol { margin: 0; padding-left: 1.3em; }
+  .method li { margin-bottom: 6px; }
+  .method li b { font-weight: 600; }
+
+  footer { padding: 28px 0 56px; font-size: var(--step--1); color: var(--muted); display: flex;
+           justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  .error { padding: 60px 0; }
+
+  @media (max-width: 860px) {
+    .title-block, .figure, .method { grid-template-columns: 1fr; gap: 28px; }
+    .bar { width: 150px; }
+    .ranking .hide-sm { display: none; }
+  }
+  @media (max-width: 520px) {
+    .wrap { padding: 0 16px; }
+    .bar { width: 96px; gap: 2px; }
+    .bar i { height: 12px; }
+    .ranking td, .ranking th { padding-right: 8px; }
+    .fig-head .fig-score { margin-left: 0; width: 100%; }
+    .doc-head .sub { display: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .plate img { transition: opacity .15s ease; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="doc-head">
+    <span><strong>Ježkův test</strong><span class="sub">, benchmark kreslení v SVG</span></span>
+    <span id="docMeta"></span>
+  </header>
+
+  <div class="title-block">
+    <div>
+      <h1>Ježkův test</h1>
+      <p class="lede">Každý model dostal stejné zadání: nakreslit v SVG ježka, který pájí součástky na Arduino.
+        Model obrázek nevidí, celou scénu musí poskládat z čísel a křivek. Tři pokusy na model,
+        hodnoceno naslepo.</p>
+      <p class="prompt"><span>Zadání (vždy stejné, bez systémového promptu)</span><q id="prompt"></q></p>
+    </div>
+    <div class="conditions">
+      <h2>Podmínky testu</h2>
+      <table class="kv" id="conditions"></table>
+    </div>
+  </div>
+
+  <section id="poradi">
+    <h2>Pořadí</h2>
+    <p class="section-intro">Výsledek modelu je medián ze tří pokusů, maximum je 12 bodů. Kliknutím na řádek se dostanete k obrázkům.</p>
+    <table class="ranking">
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">Model</th>
+          <th scope="col">Medián</th>
+          <th scope="col" class="hide-sm">Pokusy</th>
+          <th scope="col" class="num hide-sm">Cena testu</th>
+        </tr>
+      </thead>
+      <tbody id="rankBody"></tbody>
+    </table>
+  </section>
+
+  <section id="obrazky">
+    <h2>Obrázky</h2>
+    <p class="section-intro">Velký obrázek je pokus s mediánovým skóre. Ostatní pokusy si zobrazíte kliknutím na náhled.</p>
+    <div id="figures"></div>
+  </section>
+
+  <section id="metodika">
+    <h2>Jak se hodnotilo</h2>
+    <div class="method">
+      <div>
+        <p>Šest kritérií, každé za 0 až 2 body. SVG, které se nevykreslí, má 0.</p>
+        <ol id="criteria"></ol>
+      </div>
+      <div>
+        <p>Obrázky dostaly náhodná ID a byly zamíchané, takže hodnotitel nevěděl, který model je nakreslil.
+          Přiřazení se odkrylo až po uložení všech bodů.</p>
+        <p id="tokenRule"></p>
+        <p>Modely dostaly zadání přes OpenRouter, bez systémového promptu a s výchozí teplotou.
+          Skripty i všechny odpovědi jsou v <a href="https://github.com/milasterb/hedgehog-test">repozitáři na GitHubu</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Inspirováno testem pelikána na kole od Simona Willisona.</span>
+    <span>Autor: <a href="https://milanbuilds.dev">Milan Štěrba</a></span>
+  </footer>
+</div>
+
+<script src="results.js"></script>
+<script>
+(function () {
+  const R = window.RESULTS;
+  if (!R) {
+    document.querySelector(".title-block").insertAdjacentHTML("afterend",
+      '<p class="error">Chybí data. Spusťte <code>python aggregate.py</code>, který vytvoří <code>site/results.js</code>.</p>');
+    return;
+  }
+
+  const el = (tag, attrs = {}, ...kids) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === "class") n.className = v;
+      else if (k === "text") n.textContent = v;
+      else n.setAttribute(k, v);
+    }
+    kids.flat().forEach(k => k != null && n.append(k));
+    return n;
+  };
+  const fmtScore = v => Number.isInteger(v) ? String(v) : v.toFixed(1).replace(".", ",");
+  const fmtUsd = v => "$" + v.toFixed(2);
+  const fmtInt = v => (v ?? 0).toLocaleString("cs-CZ");
+  const months = ["ledna","února","března","dubna","května","června","července","srpna","září","října","listopadu","prosince"];
+  const fmtDate = s => { const d = new Date(s + "T12:00:00"); return `${d.getDate()}. ${months[d.getMonth()]} ${d.getFullYear()}`; };
+
+  function bar(score, small) {
+    const b = el("span", { class: "bar" + (small ? " small" : ""), role: "img", "aria-label": `${fmtScore(score)} z 12 bodů` });
+    for (let i = 1; i <= 12; i++) {
+      const on = score >= i, half = !on && score > i - 1;
+      b.append(el("i", { class: on ? "on" : half ? "half" : "" }));
+    }
+    return b;
+  }
+
+  // záhlaví a podmínky
+  document.getElementById("docMeta").textContent = `Kolo ${R.round}, ${fmtDate(R.date)}`;
+  document.getElementById("prompt").textContent = R.prompt;
+  const nModels = R.models.length;
+  const cond = [
+    ["Modelů", String(nModels)],
+    ["Pokusů na model", String(R.runs)],
+    ["Hodnocení", "naslepo, 6 kritérií po 0–2 bodech"],
+    ["Výsledek", "medián ze tří pokusů"],
+    ["Limit odpovědi", `${fmtInt(R.final_max_tokens)} tokenů`],
+    ["Cena celého kola", fmtUsd(R.total_cost_usd)],
+  ];
+  const condT = document.getElementById("conditions");
+  cond.forEach(([k, v]) => condT.append(el("tr", {}, el("th", { scope: "row", text: k }), el("td", { text: v }))));
+
+  // pořadí
+  const tbody = document.getElementById("rankBody");
+  R.models.forEach((m, i) => {
+    const runs = el("td", { class: "runs hide-sm" });
+    m.attempts.forEach((a, j) => {
+      if (j) runs.append(" ");
+      runs.append(a.img || a.criteria ? el("b", { text: String(a.score) })
+                                      : el("span", { class: "x", text: "×", title: a.reason || "bez obrázku" }));
+    });
+    const tr = el("tr", { tabindex: "0", "aria-label": `${m.label}, medián ${fmtScore(m.median)} z 12` },
+      el("td", { class: "pos", text: String(m.rank) }),
+      el("td", { class: "model", text: m.label }),
+      el("td", {}, el("span", { class: "score-cell" },
+        bar(m.median),
+        el("span", { class: "score-val" }, fmtScore(m.median), el("small", { text: " / 12" })))),
+      runs,
+      el("td", { class: "num hide-sm", text: fmtUsd(m.total_cost_usd) }));
+    const go = () => document.getElementById("obr-" + (i + 1)).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    tr.addEventListener("click", go);
+    tr.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+    tbody.append(tr);
+  });
+
+  // obrázky
+  const figs = document.getElementById("figures");
+  R.models.forEach((m, i) => {
+    const fig = el("article", { class: "figure", id: "obr-" + (i + 1) });
+    fig.append(el("div", { class: "fig-head" },
+      el("span", { class: "fig-no", text: `Obr. ${i + 1}` }),
+      el("h3", { text: m.label }),
+      el("span", { class: "fig-score" }, "medián ", el("b", { text: fmtScore(m.median) }), " / 12, ",
+        `${m.rank}. místo`)));
+
+    const plate = el("div", { class: "plate" });
+    const caption = el("p", { class: "caption" });
+    const left = el("div", {}, plate, caption);
+
+    const thumbs = el("div", { class: "attempts", role: "group", "aria-label": "Pokusy" });
+    const critT = el("table", { class: "crit" });
+    const note = el("p", { class: "note" });
+    const stats = el("p", { class: "stats" });
+    const right = el("div", {}, thumbs, critT, note, stats);
+
+    const buttons = [];
+    function show(a) {
+      buttons.forEach(b => b.setAttribute("aria-pressed", String(b._run === a.run)));
+      plate.replaceChildren();
+      if (a.img) {
+        plate.append(el("img", { src: a.img, alt: `${m.label}, pokus ${a.run}: ježek pájí Arduino (${a.score} z 12 bodů)` }));
+      } else {
+        const why = a.reason === "nedoběhl v limitu tokenů"
+          ? `Odpověď byla tak dlouhá, že se nevešla ani do limitu ${fmtInt(a.max_tokens)} tokenů a SVG zůstalo nedopsané.`
+          : "Odpověď neobsahovala žádné SVG.";
+        plate.append(el("div", { class: "void" }, el("b", { text: "Bez obrázku, 0 bodů" }), why));
+      }
+      caption.textContent = `Pokus ${a.run} ze ${m.attempts.length}` +
+        (a.run === m.median_run ? ", mediánový" : "") + `: ${a.score} z 12 bodů`;
+
+      critT.replaceChildren();
+      R.criteria.forEach((name, ci) => {
+        const v = a.criteria ? a.criteria[ci] : 0;
+        const pips = el("span", { class: "pips", "aria-hidden": "true" },
+          el("i", { class: v >= 1 ? "on" : "" }), el("i", { class: v >= 2 ? "on" : "" }));
+        critT.append(el("tr", {}, el("td", {}, pips, name), el("td", { text: String(v) })));
+      });
+      note.hidden = !a.note;
+      note.textContent = a.note || "";
+      const parts = [`${fmtInt(a.completion_tokens)} tokenů`, `${Math.round(a.seconds || 0)} s`, fmtUsd(a.cost_usd)];
+      stats.textContent = parts.join(", ") + (a.retried ? ". Pokus se opakoval, protože první odpověď uťal nižší limit tokenů." : "");
+    }
+
+    m.attempts.forEach(a => {
+      const thumb = el("span", { class: "thumb" },
+        a.img ? el("img", { src: a.img, alt: "", loading: "lazy" }) : el("span", { class: "nil", text: "×" }));
+      const b = el("button", { class: "attempt", type: "button", "aria-pressed": "false",
+                               "aria-label": `Pokus ${a.run}, ${a.score} z 12 bodů` },
+        thumb, el("span", { class: "meta" }, `Pokus ${a.run}`, el("b", { text: String(a.score) })));
+      b._run = a.run;
+      b.addEventListener("click", () => show(a));
+      buttons.push(b);
+      thumbs.append(b);
+    });
+
+    fig.append(left, right);
+    figs.append(fig);
+    show(m.attempts.find(a => a.run === m.median_run) || m.attempts[0]);
+  });
+
+  // metodika
+  const hints = ["je poznat, má bodliny, čumák a tělo, které dává smysl",
+                 "má hrot a rukojeť a ježek ji opravdu drží",
+                 "poznatelná deska s USB konektorem, piny a čipem",
+                 "hrot pájky se dotýká součástky nebo pájecího bodu",
+                 "cín, kouř, stojánek, součástky",
+                 "kompozice dává smysl, nic nelétá ani se divně nekříží"];
+  const ol = document.getElementById("criteria");
+  R.criteria.forEach((c, i) => ol.append(el("li", {}, el("b", { text: c }), `: ${hints[i] || ""}`)));
+  document.getElementById("tokenRule").textContent =
+    `Odpověď měla limit ${fmtInt(R.final_max_tokens)} tokenů. Pokusy, které uťal původní nižší limit, se se stejným pravidlem zopakovaly u všech modelů. Kdo se nevešel ani do konečného limitu, dostal za pokus 0.`;
+})();
+</script>
+</body>
+</html>

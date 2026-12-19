@@ -40,6 +40,15 @@ Then open `review/review.html` in a browser and score each image (keys `0`/`1`/`
 Progress is kept in the browser; click **Uložit scores.json** to download the scores.
 The ID → model mapping lives in `review/key.json`, which stays out of git until scoring is done.
 
+### Results and gallery
+
+```bash
+python aggregate.py --round 1 --date 2026-12-19
+```
+
+Joins scores with models, computes medians and writes `site/results.json` plus the images.
+`site/index.html` is the gallery; Netlify publishes the `site/` folder (see `netlify.toml`).
+
 ---
 
 Made by [Milan Štěrba](https://milanbuilds.dev). Inspired by Simon Willison's pelican riding a bicycle.
