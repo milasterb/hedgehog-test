@@ -30,6 +30,16 @@ python generate.py            # generates results/<model>/run1..3.svg
 
 Only the Python standard library is needed. Re-running skips finished attempts and retries failed ones.
 
+### Blind scoring
+
+```bash
+python anonymize.py           # copies SVGs to review/svgs/ under random IDs
+```
+
+Then open `review/review.html` in a browser and score each image (keys `0`/`1`/`2`, arrows to move).
+Progress is kept in the browser; click **Uložit scores.json** to download the scores.
+The ID → model mapping lives in `review/key.json`, which stays out of git until scoring is done.
+
 ---
 
 Made by [Milan Štěrba](https://milanbuilds.dev). Inspired by Simon Willison's pelican riding a bicycle.

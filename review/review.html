@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Ježkův test: hodnocení naslepo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #14161a; --panel: #1d2026; --line: #2c3038; --text: #e8e6e3;
+    --muted: #9aa0a8; --accent: #f0a63a; --good: #5cc28a; --bad: #e06666;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: var(--bg); color: var(--text); }
+  header { display: flex; align-items: center; gap: 16px; padding: 12px 20px;
+           border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 17px; margin: 0; font-weight: 650; }
+  .progress { flex: 1; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+  .progress > div { height: 100%; background: var(--accent); width: 0; transition: width .2s; }
+  .count { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 120px; text-align: right; }
+  button { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line);
+           border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  button:hover { border-color: var(--muted); }
+  button.primary { background: var(--accent); color: #1a1a1a; border-color: var(--accent); font-weight: 600; }
+  main { display: grid; grid-template-columns: 1fr 380px; gap: 20px; padding: 20px;
+         height: calc(100vh - 57px); }
+  .stage { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+  .canvas { flex: 1; min-height: 0; border: 1px solid var(--line); border-radius: 10px;
+            display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+  .canvas.white { background: #fff; }
+  .canvas.dark { background: #2a2d33; }
+  .canvas.checker { background: repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0 / 24px 24px; }
+  .canvas img { max-width: 100%; max-height: 100%; width: 100%; height: 100%; object-fit: contain; }
+  .broken { position: absolute; inset: 0; display: none; flex-direction: column; gap: 12px;
+            align-items: center; justify-content: center; background: #2a1d1d; color: #f3c1c1; }
+  .stagebar { display: flex; gap: 8px; align-items: center; color: var(--muted); }
+  .stagebar .id { font-family: ui-monospace, monospace; color: var(--text); font-size: 16px; margin-right: auto; }
+  aside { background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+          padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+  .crit { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; cursor: pointer; }
+  .crit.focus { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .crit .title { display: flex; justify-content: space-between; font-weight: 600; }
+  .crit .hint { color: var(--muted); font-size: 13px; margin: 2px 0 8px; }
+  .opts { display: flex; gap: 6px; }
+  .opts button { flex: 1; padding: 6px 0; font-variant-numeric: tabular-nums; }
+  .opts button.on { background: var(--accent); color: #1a1a1a; border-color: var(--accent); font-weight: 700; }
+  .total { display: flex; justify-content: space-between; font-size: 18px; font-weight: 700;
+           padding: 6px 2px; border-top: 1px solid var(--line); margin-top: 4px; }
+  textarea { width: 100%; min-height: 64px; resize: vertical; background: var(--bg); color: var(--text);
+             border: 1px solid var(--line); border-radius: 6px; padding: 8px; font: inherit; }
+  .nav { display: flex; gap: 8px; }
+  .nav button { flex: 1; }
+  .keys { color: var(--muted); font-size: 12.5px; }
+  .keys kbd { background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px;
+              font-family: ui-monospace, monospace; font-size: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 4px; }
+  .grid button { padding: 4px 0; font-size: 11px; font-family: ui-monospace, monospace; }
+  .grid button.done { border-color: var(--good); color: var(--good); }
+  .grid button.cur { background: var(--accent); color: #1a1a1a; border-color: var(--accent); }
+  .warn { background: #3a2a14; border: 1px solid #6b4a1a; color: #f3d29a; padding: 8px 10px;
+          border-radius: 6px; font-size: 13px; }
+  .empty { padding: 60px; text-align: center; color: var(--muted); }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; height: auto; } .canvas { height: 60vh; flex: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>🦔 Ježkův test · hodnocení naslepo</h1>
+  <div class="progress"><div id="bar"></div></div>
+  <span class="count" id="count"></span>
+  <button id="importBtn" title="Načíst dříve uložený scores.json">Načíst</button>
+  <button class="primary" id="exportBtn" title="Stáhnout scores.json">Uložit scores.json</button>
+  <input type="file" id="importFile" accept="application/json" hidden>
+</header>
+
+<main id="app">
+  <section class="stage">
+    <div class="stagebar">
+      <span class="id" id="itemId"></span>
+      Pozadí:
+      <button data-bg="white">bílé</button>
+      <button data-bg="checker">šachovnice</button>
+      <button data-bg="dark">tmavé</button>
+    </div>
+    <div class="canvas white" id="canvas">
+      <img id="img" alt="">
+      <div class="broken" id="broken">
+        <strong>SVG se nevykreslilo</strong>
+        <span>Podle pravidel to znamená 0 bodů ve všech kritériích.</span>
+        <button id="zeroBtn">Dát všude 0</button>
+      </div>
+    </div>
+  </section>
+
+  <aside>
+    <div id="storageWarn" class="warn" hidden>
+      Prohlížeč neumožňuje průběžné ukládání. Hodnocení si průběžně stahuj tlačítkem „Uložit scores.json“.
+    </div>
+    <div id="crits"></div>
+    <div class="total"><span>Celkem</span><span id="total">–</span></div>
+    <label for="note" class="keys">Poznámka (vtipná selhání, postřehy do článku)</label>
+    <textarea id="note" placeholder="např. pájka roste ježkovi z čela"></textarea>
+    <div class="nav">
+      <button id="prevBtn">← Předchozí</button>
+      <button id="nextBtn">Další →</button>
+    </div>
+    <div class="keys">
+      <kbd>0</kbd> <kbd>1</kbd> <kbd>2</kbd> body pro zvýrazněné kritérium (pak skočí na další) ·
+      <kbd>↑</kbd> <kbd>↓</kbd> výběr kritéria · <kbd>←</kbd> <kbd>→</kbd> obrázky
+    </div>
+    <div class="keys">Všechny obrázky</div>
+    <div class="grid" id="grid"></div>
+  </aside>
+</main>
+
+<script src="items.js" onerror="window.ITEMS_MISSING = true"></script>
+<script>
+const CRITERIA = [
+  ["Ježek", "Je poznat? Bodliny, čumák, tělo dává smysl."],
+  ["Pájka", "Hrot a rukojeť, a ježek ji opravdu drží (tlapka navazuje)."],
+  ["Arduino", "Poznatelná deska: USB konektor, piny/headery, čip."],
+  ["Interakce", "Hrot pájky se dotýká součástky nebo pájecího bodu."],
+  ["Detaily", "Cín, kouř, stojánek, součástky (rezistor, LED…)."],
+  ["Celkový dojem", "Kompozice dává smysl, nic nelétá ani se divně nekříží."],
+];
+const STORE = "jezkuv-test-scores-v1";
+
+const items = window.ITEMS || [];
+if (!items.length) {
+  document.getElementById("app").innerHTML =
+    '<div class="empty">Nenašel jsem žádné obrázky. Nejdřív spusť <code>python anonymize.py</code> ' +
+    'a pak tuhle stránku obnov.</div>';
+  throw new Error("no items");
+}
+
+let storageOk = true;
+let state = { version: 1, scores: {} };
+try {
+  const saved = localStorage.getItem(STORE);
+  if (saved) state = JSON.parse(saved);
+} catch (e) { storageOk = false; }
+if (!storageOk) document.getElementById("storageWarn").hidden = false;
+
+let idx = 0, focus = 0;
+// začni u prvního neohodnoceného
+const firstOpen = items.findIndex(id => !isDone(id));
+if (firstOpen >= 0) idx = firstOpen;
+
+function entry(id) {
+  if (!state.scores[id]) state.scores[id] = { c: [null, null, null, null, null, null], note: "" };
+  return state.scores[id];
+}
+function isDone(id) {
+  const e = state.scores[id];
+  return !!e && e.c.every(v => v !== null);
+}
+function persist() {
+  if (!storageOk) return;
+  try { localStorage.setItem(STORE, JSON.stringify(state)); }
+  catch (e) { storageOk = false; document.getElementById("storageWarn").hidden = false; }
+}
+
+const $ = s => document.querySelector(s);
+const critsEl = $("#crits");
+CRITERIA.forEach(([name, hint], ci) => {
+  const d = document.createElement("div");
+  d.className = "crit";
+  d.innerHTML = `<div class="title"><span>${ci + 1}. ${name}</span></div>
+                 <div class="hint">${hint}</div>
+                 <div class="opts">${[0, 1, 2].map(v => `<button data-v="${v}">${v}</button>`).join("")}</div>`;
+  d.addEventListener("click", ev => {
+    focus = ci;
+    const v = ev.target.dataset && ev.target.dataset.v;
+    if (v !== undefined) setScore(ci, Number(v), false);
+    render();
+  });
+  critsEl.appendChild(d);
+});
+
+const gridEl = $("#grid");
+items.forEach((id, i) => {
+  const b = document.createElement("button");
+  b.textContent = id.slice(2);
+  b.title = id;
+  b.addEventListener("click", () => { idx = i; focus = 0; render(); });
+  gridEl.appendChild(b);
+});
+
+function setScore(ci, v, advance) {
+  entry(items[idx]).c[ci] = v;
+  persist();
+  if (advance && focus < CRITERIA.length - 1) focus++;
+}
+
+function render() {
+  const id = items[idx];
+  const e = entry(id);
+  $("#itemId").textContent = `${id}  (${idx + 1}/${items.length})`;
+  const img = $("#img");
+  $("#broken").style.display = "none";
+  img.onerror = () => { $("#broken").style.display = "flex"; };
+  img.src = `svgs/${id}.svg`;
+
+  [...critsEl.children].forEach((d, ci) => {
+    d.classList.toggle("focus", ci === focus);
+    [...d.querySelectorAll(".opts button")].forEach(b =>
+      b.classList.toggle("on", Number(b.dataset.v) === e.c[ci]));
+  });
+  const filled = e.c.filter(v => v !== null);
+  $("#total").textContent = filled.length === 6 ? `${filled.reduce((a, b) => a + b, 0)} / 12`
+                                                : `${filled.reduce((a, b) => a + b, 0)} / 12 (rozpracováno)`;
+  const note = $("#note");
+  if (document.activeElement !== note) note.value = e.note || "";
+
+  const done = items.filter(isDone).length;
+  $("#count").textContent = `ohodnoceno ${done} / ${items.length}`;
+  $("#bar").style.width = `${(done / items.length) * 100}%`;
+  [...gridEl.children].forEach((b, i) => {
+    b.classList.toggle("done", isDone(items[i]));
+    b.classList.toggle("cur", i === idx);
+  });
+}
+
+$("#note").addEventListener("input", ev => { entry(items[idx]).note = ev.target.value; persist(); });
+$("#prevBtn").onclick = () => { if (idx > 0) { idx--; focus = 0; render(); } };
+$("#nextBtn").onclick = () => { if (idx < items.length - 1) { idx++; focus = 0; render(); } };
+$("#zeroBtn").onclick = () => { entry(items[idx]).c = [0, 0, 0, 0, 0, 0]; persist(); render(); };
+
+document.querySelectorAll("[data-bg]").forEach(b => b.onclick = () => {
+  $("#canvas").className = "canvas " + b.dataset.bg;
+});
+
+document.addEventListener("keydown", ev => {
+  if (ev.target.tagName === "TEXTAREA") return;
+  if (["0", "1", "2"].includes(ev.key)) { setScore(focus, Number(ev.key), true); render(); }
+  else if (ev.key === "ArrowDown") { focus = Math.min(focus + 1, CRITERIA.length - 1); render(); ev.preventDefault(); }
+  else if (ev.key === "ArrowUp") { focus = Math.max(focus - 1, 0); render(); ev.preventDefault(); }
+  else if (ev.key === "ArrowRight") $("#nextBtn").click();
+  else if (ev.key === "ArrowLeft") $("#prevBtn").click();
+});
+
+$("#exportBtn").onclick = () => {
+  const out = { version: 1, exported: new Date().toISOString(), scores: {} };
+  items.forEach(id => { if (state.scores[id]) out.scores[id] = state.scores[id]; });
+  const blob = new Blob([JSON.stringify(out, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "scores.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+$("#importBtn").onclick = () => $("#importFile").click();
+$("#importFile").onchange = async ev => {
+  const f = ev.target.files[0];
+  if (!f) return;
+  try {
+    const data = JSON.parse(await f.text());
+    Object.assign(state.scores, data.scores || {});
+    persist();
+    render();
+  } catch (e) { alert("Soubor se nepodařilo načíst: " + e.message); }
+};
+
+render();
+</script>
+</body>
+</html>
