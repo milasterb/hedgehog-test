@@ -1,0 +1,237 @@
+{
+  "version": 1,
+  "exported": "2026-12-19T15:55:45.869Z",
+  "scores": {
+    "J-VWBQ": {
+      "c": [
+        1,
+        0,
+        0,
+        2,
+        1,
+        1
+      ],
+      "note": "Nesmyslná pájka, Arduino je z půlky správné, nedodělané. Ježek je spíše vtipný, ale dá se poznat."
+    },
+    "J-G9MK": {
+      "c": [
+        0,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "note": "Ježek spíše vypadá jako bobr s bodlinami na zádech. Arduino je detailní a správné, pájka stejné."
+    },
+    "J-BRT7": {
+      "c": [
+        2,
+        2,
+        0,
+        2,
+        1,
+        1
+      ],
+      "note": "Ježek je poznat krásně. Arduino jde poznat také, ale kdyby tam nebyl nápis, pro laiky by to bylo složitější, jelikož deska působí spíše jako plocha."
+    },
+    "J-RR7S": {
+      "c": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "note": "Ježek jde jasně poznat, krásné detaily, co se týče pájky."
+    },
+    "J-2PDY": {
+      "c": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "note": "Ježek vypadá, že si pomáhá i zadní tlapkou."
+    },
+    "J-HLKP": {
+      "c": [
+        1,
+        2,
+        2,
+        1,
+        0,
+        1
+      ],
+      "note": "Rezistor spíše levituje, nenavazuje logicky na desku. Pájka sice v bodě je, ale rezistor už ne."
+    },
+    "J-ZUQ9": {
+      "c": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "note": "Pájka vypadá jako laser, skutečně je to velmi nahřátý hrot. "
+    },
+    "J-GUSA": {
+      "c": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "note": ""
+    },
+    "J-QQEU": {
+      "c": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        1
+      ],
+      "note": ""
+    },
+    "J-LMM5": {
+      "c": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "note": "Co mi zde přijde nesmyslné, je pouze obrázek na nástěnce, ale nenavazoval bych to na celkové hodnocení."
+    },
+    "J-K3UT": {
+      "c": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "note": ""
+    },
+    "J-9BRE": {
+      "c": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "note": ""
+    },
+    "J-Y7V3": {
+      "c": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "note": ""
+    },
+    "J-4XSU": {
+      "c": [
+        0,
+        2,
+        0,
+        2,
+        1,
+        1
+      ],
+      "note": ""
+    },
+    "J-HQZ3": {
+      "c": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "note": ""
+    },
+    "J-XBE6": {
+      "c": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "note": ""
+    },
+    "J-J85M": {
+      "c": [
+        2,
+        2,
+        1,
+        1,
+        0,
+        1
+      ],
+      "note": ""
+    },
+    "J-Y9BT": {
+      "c": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "note": ""
+    },
+    "J-ZD65": {
+      "c": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        1
+      ],
+      "note": ""
+    },
+    "J-PWVJ": {
+      "c": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "note": ""
+    },
+    "J-ZYN7": {
+      "c": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "note": ""
+    }
+  }
+}

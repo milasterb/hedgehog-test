@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <title>Hedgehog soldering an Arduino board</title>
+  <defs>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fffde7"/>
+      <stop offset="0.35" stop-color="#ffd54f" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ff8f00" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bg" cx="0.5" cy="0.42" r="0.75">
+      <stop offset="0" stop-color="#fdf7ec"/>
+      <stop offset="1" stop-color="#f1e2ca"/>
+    </radialGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b5804f"/>
+      <stop offset="1" stop-color="#96633a"/>
+    </linearGradient>
+  </defs>
+
+  
+  <rect x="0" y="0" width="800" height="600" fill="url(#bg)"/>
+  <path d="M120 90 v12 M114 96 h12 M690 70 v12 M684 76 h12 M745 168 v10 M740 173 h10" stroke="#e9d9c0" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="180" cy="60" r="3" fill="#e9d9c0"/>
+  <circle cx="628" cy="122" r="3" fill="#e9d9c0"/>
+  <text x="44" y="54" font-family="Georgia, serif" font-style="italic" font-size="17" fill="#a9825f">Precision soldering in progress…</text>
+
+  
+  <rect x="0" y="442" width="800" height="158" fill="url(#wood)"/>
+  <rect x="0" y="442" width="800" height="5" fill="#c08a58"/>
+  <path d="M130 448 V600 M300 448 V600 M470 448 V600 M640 448 V600" stroke="#8a5a33" stroke-width="2" opacity="0.5"/>
+
+  
+  <g>
+    <path d="M50 452 v-5 M62 452 v-5 M74 452 v-5 M86 452 v-5 M50 468 v5 M62 468 v5 M74 468 v5 M86 468 v5" stroke="#9e9e9e" stroke-width="2.5"/>
+    <rect x="42" y="452" width="46" height="16" rx="2" fill="#263238"/>
+  </g>
+  <g transform="translate(590 476) rotate(-6)">
+    <rect x="28" y="-2" width="48" height="4" fill="#b0bec5"/>
+    <path d="M76 -2 L84 0 L76 2 Z" fill="#90a4ae"/>
+    <rect x="0" y="-5" width="30" height="10" rx="5" fill="#ef5350"/>
+  </g>
+  <g transform="translate(752 478) rotate(12)">
+    <path d="M-16 0 h-8 M16 0 h8" stroke="#9e9e9e" stroke-width="2"/>
+    <rect x="-16" y="-4" width="32" height="8" rx="3" fill="#d7c9a8" stroke="#b5a276"/>
+    <rect x="-10" y="-4" width="3" height="8" fill="#e53935"/>
+    <rect x="-4" y="-4" width="3" height="8" fill="#212121"/>
+    <rect x="2" y="-4" width="3" height="8" fill="#ffc107"/>
+  </g>
+  <g>
+    <rect x="138" y="436" width="52" height="42" rx="6" fill="#455a64"/>
+    <circle cx="164" cy="457" r="12" fill="#90a4ae" stroke="#607d8b" stroke-width="2"/>
+    <circle cx="164" cy="457" r="5" fill="#455a64"/>
+  </g>
+
+  
+  <ellipse cx="606" cy="446" rx="185" ry="10" fill="#5d4037" opacity="0.25"/>
+  <ellipse cx="275" cy="448" rx="130" ry="10" fill="#5d4037" opacity="0.2"/>
+
+  
+  <g transform="rotate(-3 600 385)">
+    <rect x="466" y="428" width="9" height="26" rx="2" fill="#546e7a"/>
+    <rect x="726" y="428" width="9" height="26" rx="2" fill="#546e7a"/>
+    <rect x="440" y="340" width="330" height="92" rx="8" fill="#0d7d8c" stroke="#085e6b" stroke-width="3"/>
+    <path d="M448 346 H762" stroke="#2fa9ba" stroke-width="2" opacity="0.5"/>
+    <path d="M494 396 C512 392 524 400 540 402 M648 396 C660 392 668 396 676 396 M512 366 C524 362 532 366 542 368" stroke="#1795a6" stroke-width="2" fill="none" opacity="0.7"/>
+    
+    <circle cx="454" cy="352" r="3.5" fill="#d9b23c" stroke="#9c7c1c"/>
+    <circle cx="758" cy="352" r="3.5" fill="#d9b23c" stroke="#9c7c1c"/>
+    <circle cx="454" cy="418" r="3.5" fill="#d9b23c" stroke="#9c7c1c"/>
+    <circle cx="758" cy="418" r="3.5" fill="#d9b23c" stroke="#9c7c1c"/>
+    
+    <rect x="505" y="352" width="40" height="38" rx="3" fill="#b0bec5" stroke="#78909c" stroke-width="2"/>
+    <rect x="511" y="358" width="28" height="26" fill="#eceff1"/>
+    <rect x="515" y="366" width="20" height="10" fill="#90a4ae"/>
+    
+    <rect x="716" y="352" width="40" height="34" rx="4" fill="#1c1c1c"/>
+    <circle cx="736" cy="369" r="8" fill="#0d0d0d" stroke="#333" stroke-width="2"/>
+    
+    <rect x="655" y="344" width="96" height="13" fill="#212121"/>
+    <path d="M663 350.5 h0 M675 350.5 h0 M687 350.5 h0 M699 350.5 h0 M711 350.5 h0 M723 350.5 h0 M735 350.5 h0 M747 350.5 h0" stroke="#e6c15c" stroke-width="4" stroke-linecap="round"/>
+    <rect x="655" y="412" width="96" height="13" fill="#212121"/>
+    <path d="M663 418.5 h0 M675 418.5 h0 M687 418.5 h0 M699 418.5 h0 M711 418.5 h0 M723 418.5 h0 M735 418.5 h0 M747 418.5 h0" stroke="#e6c15c" stroke-width="4" stroke-linecap="round"/>
+    
+    <path d="M566 367v5 M574 367v5 M582 367v5 M590 367v5 M598 367v5 M606 367v5 M614 367v5 M622 367v5 M566 402v5 M574 402v5 M582 402v5 M590 402v5 M598 402v5 M606 402v5 M614 402v5 M622 402v5" stroke="#b0bec5" stroke-width="3"/>
+    <rect x="560" y="372" width="72" height="30" rx="3" fill="#263238"/>
+    <circle cx="566" cy="378" r="2" fill="#78909c"/>
+    <text x="598" y="391" text-anchor="middle" font-family="'Courier New', monospace" font-size="6.5" fill="#90a4ae">ATMEGA328P</text>
+    
+    <rect x="640" y="384" width="16" height="13" rx="2" fill="#b0bec5" stroke="#78909c" stroke-width="1.5"/>
+    <rect x="672" y="376" width="15" height="24" rx="3" fill="#263238"/>
+    <rect x="672" y="376" width="15" height="6" rx="2" fill="#455a64"/>
+    <path d="M679 384 v6 M676 387 h6" stroke="#eceff1" stroke-width="1.5"/>
+    <rect x="694" y="380" width="12" height="18" rx="3" fill="#546e7a"/>
+    <rect x="694" y="380" width="12" height="4" rx="2" fill="#78909c"/>
+    
+    <circle cx="478" cy="410" r="9" fill="#69f0ae" opacity="0.3"/>
+    <circle cx="478" cy="410" r="4.5" fill="#69f0ae" stroke="#2e7d32"/>
+    <circle cx="508" cy="412" r="7" fill="#ffb74d" opacity="0.35"/>
+    <circle cx="508" cy="412" r="3.5" fill="#ffb74d" stroke="#ef6c00"/>
+    <rect x="496" y="396" width="18" height="16" rx="3" fill="#37474f"/>
+    <circle cx="505" cy="404" r="5" fill="#e53935"/>
+    
+    <path d="M534 409 v9 M542 409 v9" stroke="#cfd8dc" stroke-width="2.5"/>
+    <rect x="528" y="398" width="18" height="11" rx="2" fill="#fdd835" stroke="#f9a825"/>
+    
+    <text x="600" y="355" text-anchor="middle" font-family="'Courier New', monospace" font-weight="bold" font-size="13" letter-spacing="2" fill="#e6f6f9">ARDUINO</text>
+    <circle cx="644" cy="351" r="3" fill="none" stroke="#9adfe9" stroke-width="1.5"/>
+    <circle cx="650" cy="351" r="3" fill="none" stroke="#9adfe9" stroke-width="1.5"/>
+  </g>
+
+  
+  <path d="M397 304 L422 263 L366 270 L367 222 L316 249 L294 202 L258 243 L216 207 L203 255 L148 236 L160 282 L104 284 L137 319 L90 341 L140 359 Z"
+        fill="#5d4037" stroke="#4e342e" stroke-width="2.5" stroke-linejoin="round"/>
+  <g fill="#4e342e" opacity="0.65">
+    <path d="M384 292 L404 268 L396 296 Z"/>
+    <path d="M352 252 L366 228 L374 250 Z"/>
+    <path d="M296 232 L300 208 L316 230 Z"/>
+    <path d="M240 240 L230 218 L252 228 Z"/>
+    <path d="M190 264 L174 248 L190 244 Z"/>
+    <path d="M150 300 L124 296 L146 284 Z"/>
+  </g>
+  <ellipse cx="270" cy="335" rx="135" ry="92" fill="#d7a86e" stroke="#b98c5a" stroke-width="2"/>
+  <ellipse cx="300" cy="375" rx="80" ry="45" fill="#e5bd8b" opacity="0.9"/>
+  <circle cx="326" cy="262" r="11" fill="#d7a86e" stroke="#b98c5a" stroke-width="2"/>
+  <circle cx="326" cy="262" r="5" fill="#a9744a"/>
+  
+  <path d="M340 306 Q322 288 316 270" stroke="#37474f" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <ellipse cx="390" cy="348" rx="30" ry="20" fill="#e8c69b"/>
+  <circle cx="352" cy="316" r="14" fill="#b3e5fc" fill-opacity="0.35" stroke="#455a64" stroke-width="3.5"/>
+  <circle cx="352" cy="316" r="6.5" fill="#3e2723"/>
+  <circle cx="354.5" cy="313.5" r="2" fill="#ffffff"/>
+  <path d="M346 306 a12 12 0 0 1 9 -5" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.7"/>
+  
+  <circle cx="413" cy="344" r="9" fill="#4e342e"/>
+  <circle cx="410" cy="341" r="2.5" fill="#8d6e63"/>
+  <path d="M398 360 Q406 368 414 362" stroke="#6d4c41" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M408 350 L432 346 M408 355 L434 356" stroke="#8d6e63" stroke-width="1.5" opacity="0.8"/>
+  <ellipse cx="330" cy="342" rx="8" ry="5" fill="#f8a5a5" opacity="0.55"/>
+  
+  <ellipse cx="232" cy="433" rx="15" ry="9.5" fill="#d7a86e" stroke="#b98c5a" stroke-width="2"/>
+  <ellipse cx="296" cy="436" rx="15" ry="9.5" fill="#d7a86e" stroke="#b98c5a" stroke-width="2"/>
+
+  
+  <path d="M378 378 C356 398 344 436 326 466 C316 482 300 490 284 494" stroke="#37474f" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+
+  
+  <path d="M190 452 C300 424 390 386 464 366 C500 372 520 396 536 418" stroke="#cfd8dc" stroke-width="2.2" fill="none"/>
+
+  
+  <path d="M368 384 L410 388" stroke="#d7a86e" stroke-width="15" stroke-linecap="round"/>
+  <path d="M376 368 L462 366" stroke="#d7a86e" stroke-width="14" stroke-linecap="round"/>
+
+  
+  <g transform="translate(392 382) rotate(15)">
+    <rect x="-15" y="-10" width="74" height="20" rx="9" fill="#e64a19" stroke="#bf360c" stroke-width="1.5"/>
+    <path d="M2 -10 v20 M14 -10 v20 M26 -10 v20" stroke="#bf360c" stroke-width="2" opacity="0.6"/>
+    <rect x="59" y="-7" width="4" height="14" fill="#616161"/>
+    <rect x="63" y="-5.5" width="45" height="11" fill="#9e9e9e" stroke="#757575"/>
+    <path d="M108 -5.5 L150 0 L108 5.5 Z" fill="#cfd8dc"/>
+    <path d="M130 -3.5 L150 0 L130 3.5 Z" fill="#ffab91"/>
+  </g>
+
+  
+  <circle cx="412" cy="388" r="12" fill="#d7a86e" stroke="#b98c5a" stroke-width="2"/>
+  <path d="M406 383 q5 5 1 10 M414 381 q5 5 1 10" stroke="#b98c5a" stroke-width="1.5" fill="none"/>
+  <circle cx="464" cy="366" r="10" fill="#d7a86e" stroke="#b98c5a" stroke-width="2"/>
+  <path d="M459 361 q5 5 1 10" stroke="#b98c5a" stroke-width="1.5" fill="none"/>
+
+  
+  <circle cx="536" cy="420" r="3.5" fill="#e0e0e0" stroke="#9e9e9e" stroke-width="0.5"/>
+  <circle cx="536" cy="421" r="15" fill="url(#glow)"/>
+  <circle cx="536" cy="421" r="4" fill="#fff59d"/>
+  <circle cx="548" cy="427" r="2" fill="#ffd54f"/>
+  <circle cx="556" cy="414" r="1.5" fill="#fff176"/>
+  <path d="M543 429 v8 M539 433 h8" stroke="#ffd54f" stroke-width="1.5" stroke-linecap="round"/>
+
+  
+  <path d="M537 410 C529 392 551 382 543 362 C537 346 555 338 549 320" stroke="#cfd8dc" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.55"/>
+  <path d="M548 406 C560 394 548 386 558 370 C566 358 556 350 562 338" stroke="#eceff1" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.45"/>
+</svg>

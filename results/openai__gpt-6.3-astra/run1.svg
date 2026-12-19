@@ -1,0 +1,462 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 680" width="900" height="680" role="img" aria-labelledby="title desc">
+  <title id="title">The Little Maker</title>
+  <desc id="desc">A cheerful hedgehog wearing safety goggles carefully solders electronic components onto a blue Arduino board at a wooden workbench.</desc>
+
+  <defs>
+    <linearGradient id="background" x2="0" y2="1">
+      <stop stop-color="#FFF4D9"/>
+      <stop offset="1" stop-color="#F5DFB8"/>
+    </linearGradient>
+    <linearGradient id="wood" x2="0" y2="1">
+      <stop stop-color="#DCA46A"/>
+      <stop offset="1" stop-color="#BC7C49"/>
+    </linearGradient>
+    <linearGradient id="fur" x2=".7" y2="1">
+      <stop stop-color="#FFF0CA"/>
+      <stop offset="1" stop-color="#EAB77F"/>
+    </linearGradient>
+    <linearGradient id="spines" x2=".3" y2="1">
+      <stop stop-color="#986044"/>
+      <stop offset="1" stop-color="#57362F"/>
+    </linearGradient>
+    <linearGradient id="pcb" x2=".8" y2="1">
+      <stop stop-color="#19A9B4"/>
+      <stop offset="1" stop-color="#087485"/>
+    </linearGradient>
+    <linearGradient id="steel">
+      <stop stop-color="#71818C"/>
+      <stop offset=".3" stop-color="#EAF1EE"/>
+      <stop offset=".65" stop-color="#A6B6BD"/>
+      <stop offset="1" stop-color="#647681"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".3" y2="1">
+      <stop stop-color="#E0FBFA" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#72CFD4" stop-opacity=".28"/>
+    </linearGradient>
+    <radialGradient id="heat">
+      <stop stop-color="#FFFBD0" stop-opacity=".95"/>
+      <stop offset=".4" stop-color="#FFCF58" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#FFBE3C" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="25" height="25" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.5" fill="#B88F60" opacity=".17"/>
+    </pattern>
+    <pattern id="pins" width="15" height="17" patternUnits="userSpaceOnUse">
+      <rect width="15" height="17" fill="#26383E"/>
+      <rect x="4" y="4" width="7" height="8" rx="1.5" fill="#101F26"/>
+      <path d="M4 4H11V6H4Z" fill="#778B8D"/>
+    </pattern>
+    <filter id="shadow" x="-30%" y="-40%" width="170%" height="190%">
+      <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#58341F" flood-opacity=".25"/>
+    </filter>
+    <g id="pad">
+      <circle r="6" fill="#E9C477" stroke="#F8E3A0" stroke-width="1.5"/>
+      <circle r="2.6" fill="#315B63"/>
+    </g>
+    <g id="hole">
+      <circle r="9" fill="#C8D9D3"/>
+      <circle r="5.5" fill="#285C64"/>
+    </g>
+    <g id="spark">
+      <path d="M0-12Q1-2 10 0Q1 2 0 12Q-1 2-10 0Q-1-2 0-12Z" fill="#FFF9C6"/>
+    </g>
+  </defs>
+
+  <!-- Warm workshop background -->
+  <rect width="900" height="680" fill="url(#background)"/>
+  <rect width="900" height="440" fill="url(#dots)"/>
+  <circle cx="425" cy="295" r="269" fill="#FFFBEC" opacity=".48"/>
+
+  <!-- Workshop pegboard -->
+  <g opacity=".8">
+    <rect x="622" y="70" width="217" height="243" rx="19" fill="#E4C398" stroke="#CDAB7B" stroke-width="5"/>
+    <rect x="633" y="81" width="195" height="221" rx="12" fill="url(#dots)"/>
+    <g fill="#AC875F" opacity=".6">
+      <circle cx="650" cy="98" r="4"/><circle cx="811" cy="98" r="4"/>
+      <circle cx="650" cy="286" r="4"/><circle cx="811" cy="286" r="4"/>
+    </g>
+
+    <!-- Hanging wrench -->
+    <g transform="translate(678 123) rotate(12)" stroke="#657885" stroke-width="4" stroke-linejoin="round">
+      <path d="M-10 30Q-28 17-17 0L-7 16H6L16 0Q29 17 10 30L9 105Q0 119-9 105Z" fill="#A6B9BB"/>
+      <circle cy="100" r="4" fill="#E4C398"/>
+    </g>
+
+    <!-- Hanging screwdriver -->
+    <g transform="translate(776 111) rotate(-10)">
+      <rect x="-5" y="45" width="10" height="85" rx="3" fill="#8B9DA4"/>
+      <path d="M-5 122H5L7 138H-7Z" fill="#657884"/>
+      <rect x="-15" y="0" width="30" height="63" rx="12" fill="#DC7351" stroke="#A65943" stroke-width="4"/>
+      <path d="M-7 12V46M4 12V46" stroke="#F7A17A" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Wooden workbench -->
+  <path d="M0 431H900V680H0Z" fill="url(#wood)"/>
+  <path d="M0 431H900" stroke="#97613D" stroke-width="7"/>
+  <path d="M0 440H900" stroke="#F2C48C" stroke-width="4"/>
+  <g fill="none" stroke="#8E552E" stroke-width="3" opacity=".24" stroke-linecap="round">
+    <path d="M0 490Q122 478 214 491T437 486T690 493T900 484"/>
+    <path d="M0 577Q150 560 281 579T571 572T900 578"/>
+    <path d="M0 641Q141 625 266 643T552 637T900 642"/>
+    <path d="M27 516Q97 506 175 516T275 514"/>
+    <path d="M41 531Q119 524 169 531"/>
+    <path d="M686 617Q763 607 867 616"/>
+    <path d="M720 626Q778 620 838 626"/>
+    <path d="M55 605Q135 596 204 608T325 608"/>
+    <ellipse cx="125" cy="608" rx="29" ry="6"/>
+    <ellipse cx="125" cy="608" rx="12" ry="2"/>
+  </g>
+  <ellipse cx="342" cy="466" rx="278" ry="40" fill="#76422A" opacity=".24"/>
+
+  <!-- Hedgehog quills -->
+  <g stroke="#4D322C" stroke-width="6" stroke-linejoin="round">
+    <path d="M142 457
+      Q104 449 74 421L102 414
+      Q63 399 42 369L78 371
+      Q45 344 35 314L75 324
+      Q44 285 48 253L85 273
+      Q56 228 69 198L102 226
+      Q84 173 107 146L132 184
+      Q124 132 155 106L172 151
+      Q178 96 211 80L220 130
+      Q241 74 278 66L272 117
+      Q307 69 343 76L321 121
+      Q372 91 403 109L365 143
+      Q414 134 439 164L399 181
+      Q445 186 455 216L426 230
+      Q462 269 440 324
+      Q426 403 361 447
+      Q246 487 142 457Z" fill="url(#spines)"/>
+  </g>
+
+  <!-- Individual quill highlights -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#C38B5C" stroke-width="9">
+      <path d="M110 300L90 270"/>
+      <path d="M115 351L85 335"/>
+      <path d="M134 400L103 390"/>
+      <path d="M149 250L127 216"/>
+      <path d="M179 205L163 165"/>
+      <path d="M214 173L209 136"/>
+      <path d="M252 149L261 114"/>
+      <path d="M294 143L315 115"/>
+      <path d="M339 154L365 136"/>
+      <path d="M152 304L129 280"/>
+      <path d="M176 348L148 335"/>
+      <path d="M180 394L158 381"/>
+    </g>
+    <g stroke="#E4AD78" stroke-width="5">
+      <path d="M109 245L97 226"/>
+      <path d="M157 187L147 164"/>
+      <path d="M200 231L191 204"/>
+      <path d="M244 116L247 101"/>
+      <path d="M130 372L110 361"/>
+      <path d="M91 324L73 310"/>
+      <path d="M189 429L162 423"/>
+      <path d="M318 176L340 162"/>
+    </g>
+  </g>
+
+  <!-- Soft belly and face -->
+  <path d="M213 451
+    Q180 415 188 350
+    Q168 299 198 245
+    Q217 195 266 169
+    Q318 139 368 169
+    Q410 181 433 228
+    Q451 266 484 286
+    L522 305
+    Q548 319 523 340
+    Q489 365 437 366
+    Q421 398 424 442
+    Q393 478 324 481
+    Q255 481 213 451Z"
+    fill="url(#fur)" stroke="#593B30" stroke-width="6" stroke-linejoin="round"/>
+
+  <path d="M214 364Q232 311 266 318Q291 326 298 364Q318 403 389 401L408 448Q366 475 303 471Q234 469 214 440Z"
+    fill="#FFF0CE" opacity=".83"/>
+
+  <!-- Ear -->
+  <path d="M245 229Q211 198 233 163Q253 134 286 159Q313 181 281 218Z"
+    fill="#D99D6A" stroke="#593B30" stroke-width="6"/>
+  <path d="M247 207Q229 183 245 170Q261 158 277 180Q283 192 265 207Z" fill="#E98F83"/>
+  <path d="M253 195Q250 178 264 181" fill="none" stroke="#BD675E" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Tuft -->
+  <path d="M290 170Q312 135 341 140L329 157Q357 144 379 157L354 179"
+    fill="#F3CD94" stroke="#593B30" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Goggles strap -->
+  <path d="M190 258Q248 236 292 246" fill="none" stroke="#324F57" stroke-width="25" stroke-linecap="round"/>
+  <path d="M190 253Q248 231 292 241" fill="none" stroke="#56828A" stroke-width="6" stroke-linecap="round"/>
+  <rect x="218" y="232" width="24" height="32" rx="5" fill="#E2B463" stroke="#314D52" stroke-width="4" transform="rotate(-10 230 248)"/>
+
+  <!-- Far goggle -->
+  <ellipse cx="427" cy="251" rx="38" ry="43" fill="url(#glass)" stroke="#2B5965" stroke-width="8" transform="rotate(-16 427 251)"/>
+  <ellipse cx="433" cy="258" rx="9" ry="15" fill="#352B2B"/>
+  <circle cx="436" cy="253" r="3.7" fill="#FFF"/>
+  <path d="M403 222Q421 210 435 217" stroke="#FFF" stroke-width="5" fill="none" stroke-linecap="round" opacity=".75"/>
+
+  <!-- Eye and eyebrow -->
+  <path d="M308 216Q328 197 350 211" fill="none" stroke="#774B33" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="350" cy="265" rx="17" ry="24" fill="#362A28"/>
+  <ellipse cx="354" cy="267" rx="10" ry="16" fill="#211F24"/>
+  <circle cx="357" cy="256" r="6" fill="#FFF"/>
+  <circle cx="345" cy="273" r="3" fill="#FFF" opacity=".7"/>
+
+  <!-- Near goggle -->
+  <path d="M286 217Q323 190 372 211Q397 226 392 261Q388 302 348 309Q301 318 281 280Q265 250 286 217Z"
+    fill="url(#glass)" stroke="#275663" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M286 217Q323 190 372 211Q397 226 392 261" fill="none" stroke="#67A3AC" stroke-width="4" stroke-linecap="round"/>
+  <path d="M290 237Q297 215 324 215M291 250L290 260" fill="none" stroke="#FFF" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+  <path d="M393 242Q398 235 405 237" fill="none" stroke="#275663" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- Cheek, smile, nose -->
+  <ellipse cx="322" cy="329" rx="26" ry="12" fill="#EC967D" opacity=".65" transform="rotate(9 322 329)"/>
+  <g fill="#B86C53">
+    <circle cx="366" cy="320" r="2.7"/>
+    <circle cx="378" cy="315" r="2.5"/>
+    <circle cx="385" cy="325" r="2.5"/>
+  </g>
+  <path d="M409 328Q429 349 453 329" fill="none" stroke="#643F33" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M500 296Q520 284 537 298Q553 313 531 330Q511 340 498 319Q490 304 500 296Z"
+    fill="#352A2B" stroke="#49302A" stroke-width="4"/>
+  <ellipse cx="514" cy="300" rx="10" ry="5" fill="#8F7972" transform="rotate(-12 514 300)"/>
+  <circle cx="525" cy="305" r="3" fill="#FFF" opacity=".7"/>
+
+  <!-- Back paw resting on bench -->
+  <path d="M394 385Q430 373 461 402Q478 416 466 439Q457 456 428 450L389 430Q375 407 394 385Z"
+    fill="#EAB780" stroke="#593B30" stroke-width="5"/>
+  <path d="M433 426Q438 417 448 417M446 436Q451 427 460 426"
+    fill="none" stroke="#A46D4B" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Soldering iron cable -->
+  <path d="M249 341C167 318 143 383 155 433C169 492 94 505 50 475Q16 452-7 472"
+    fill="none" stroke="#25363D" stroke-width="15" stroke-linecap="round"/>
+  <path d="M249 338C167 315 143 380 155 430C169 489 94 502 50 472Q16 449-7 469"
+    fill="none" stroke="#50616A" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Arduino board shadow -->
+  <path d="M359 449H765L783 467L733 598L709 616H302L293 596Z" fill="#593B29" opacity=".27" filter="url(#shadow)"/>
+
+  <!-- Arduino board -->
+  <g transform="translate(360 435) skewX(-20)">
+    <path d="M0 9H398L422 29V149L404 171H0Z" fill="#075C6B" stroke="#174D55" stroke-width="4"/>
+    <path d="M0 0H398L422 20V140L404 162H0Z" fill="url(#pcb)" stroke="#124E59" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M7 8H394L414 25V137L399 154H7Z" fill="none" stroke="#A2DCD3" stroke-width="1.6" opacity=".7"/>
+
+    <!-- PCB traces -->
+    <g fill="none" stroke="#7BC6BB" stroke-width="2.3" opacity=".69" stroke-linejoin="round">
+      <path d="M40 18V40H85L105 60H145"/>
+      <path d="M33 26V48H78L98 68H149"/>
+      <path d="M25 34V56H69L91 77H134L150 94"/>
+      <path d="M99 14V34L124 48H175L190 63"/>
+      <path d="M164 13V30L200 51H249"/>
+      <path d="M186 13V27L212 42H267L285 58"/>
+      <path d="M222 16V32L249 42"/>
+      <path d="M285 18V36L311 53H365"/>
+      <path d="M375 25V61L351 80H300"/>
+      <path d="M400 45V81L378 102H327"/>
+      <path d="M401 117H359L337 135H252"/>
+      <path d="M377 145V130L350 114H298"/>
+      <path d="M213 145V129L190 116H160"/>
+      <path d="M145 145V128L121 109H73"/>
+      <path d="M107 144V133L84 119H35"/>
+    </g>
+
+    <!-- Mounting holes -->
+    <use href="#hole" x="16" y="17"/>
+    <use href="#hole" x="400" y="26"/>
+    <use href="#hole" x="397" y="141"/>
+    <use href="#hole" x="17" y="144"/>
+
+    <!-- Header sockets -->
+    <rect x="118" y="8" width="120" height="18" rx="3" fill="url(#pins)"/>
+    <rect x="250" y="8" width="135" height="18" rx="3" fill="url(#pins)"/>
+    <rect x="114" y="137" width="90" height="17" rx="3" fill="url(#pins)"/>
+    <rect x="224" y="137" width="120" height="17" rx="3" fill="url(#pins)"/>
+
+    <!-- Board labeling -->
+    <g font-family="monospace" font-size="8" font-weight="bold" fill="#DDF6E9">
+      <text x="122" y="35">13 12 11 10 9 8</text>
+      <text x="259" y="35">7 6 5 4 3 2 TX RX</text>
+      <text x="119" y="134">POWER</text>
+      <text x="238" y="134">ANALOG IN</text>
+    </g>
+
+    <!-- USB port -->
+    <g stroke="#51636A" stroke-width="3" stroke-linejoin="round">
+      <path d="M-17 39L-7 31H53L63 39V81H-17Z" fill="#7F959D"/>
+      <rect x="-17" y="31" width="72" height="43" rx="4" fill="url(#steel)"/>
+      <rect x="-19" y="39" width="16" height="32" rx="2" fill="#AFC0C2"/>
+      <path d="M-14 44H-4V65H-14Z" fill="#344C57"/>
+      <path d="M5 37H43M5 65H43" stroke="#F1F7F4" stroke-width="3" opacity=".8"/>
+    </g>
+
+    <!-- Power barrel jack -->
+    <g stroke="#182E36" stroke-width="3">
+      <rect x="-10" y="99" width="66" height="31" rx="5" fill="#283C44"/>
+      <path d="M-10 99L0 93H46L56 99Z" fill="#53656B"/>
+      <ellipse cx="-7" cy="114" rx="10" ry="16" fill="#101F26"/>
+      <ellipse cx="-7" cy="114" rx="4" ry="9" fill="#6F8388"/>
+    </g>
+
+    <!-- Capacitors -->
+    <g stroke="#304950" stroke-width="2.5">
+      <rect x="66" y="82" width="24" height="22" rx="5" fill="#263C4C"/>
+      <ellipse cx="78" cy="82" rx="12" ry="7" fill="#BDD0CE"/>
+      <path d="M71 82H85M78 78V86" stroke="#65797A" stroke-width="1.5"/>
+      <rect x="94" y="90" width="24" height="22" rx="5" fill="#263C4C"/>
+      <ellipse cx="106" cy="90" rx="12" ry="7" fill="#BDD0CE"/>
+      <path d="M99 90H113M106 86V94" stroke="#65797A" stroke-width="1.5"/>
+    </g>
+
+    <!-- Arduino infinity symbol -->
+    <g transform="translate(187 80)" fill="none" stroke="#E6FBF0" stroke-width="5" stroke-linecap="round">
+      <path d="M0 0C-12-17-31-17-31 0S-12 17 0 0S31-17 31 0S12 17 0 0Z"/>
+      <path d="M-23 0H-13M13 0H23M18-5V5" stroke-width="2.7"/>
+    </g>
+    <text x="187" y="109" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="14" letter-spacing="1.3" fill="#E8F8E9">ARDUINO</text>
+    <text x="187" y="122" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="10" fill="#D3F4EC">UNO</text>
+
+    <!-- Microcontroller pins -->
+    <g stroke="#D0DBD8" stroke-width="5" stroke-linecap="round">
+      <path d="M253 77V66M266 77V66M279 77V66M292 77V66M305 77V66M318 77V66M331 77V66M344 77V66M357 77V66"/>
+      <path d="M253 111V121M266 111V121M279 111V121M292 111V121M305 111V121M318 111V121M331 111V121M344 111V121M357 111V121"/>
+    </g>
+    <rect x="243" y="73" width="126" height="42" rx="5" fill="#142B33" stroke="#0C232B" stroke-width="3"/>
+    <rect x="248" y="76" width="116" height="32" rx="4" fill="#2A3D44"/>
+    <circle cx="256" cy="83" r="3.5" fill="#829094"/>
+    <text x="308" y="97" text-anchor="middle" font-family="monospace" font-size="10" fill="#A2B2B3">ATmega328P</text>
+
+    <!-- Reset button -->
+    <rect x="75" y="32" width="30" height="28" rx="5" fill="#CDD8D6" stroke="#425D65" stroke-width="3"/>
+    <circle cx="90" cy="46" r="9" fill="#D74D48" stroke="#9D3839" stroke-width="2"/>
+    <path d="M85 43Q89 39 95 43" fill="none" stroke="#FF9D86" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Solder pads -->
+    <use href="#pad" x="145" y="48"/>
+    <use href="#pad" x="161" y="48"/>
+    <use href="#pad" x="177" y="48"/>
+    <use href="#pad" x="193" y="48"/>
+    <use href="#pad" x="209" y="48"/>
+    <use href="#pad" x="225" y="48"/>
+
+    <!-- Resistor -->
+    <path d="M287 54H305M336 54H356" fill="none" stroke="#CCD8CF" stroke-width="3.5"/>
+    <rect x="301" y="46" width="39" height="16" rx="7" fill="#EBC58A" stroke="#886441" stroke-width="2"/>
+    <path d="M309 47V61M316 47V61" stroke="#A74E36" stroke-width="4"/>
+    <path d="M325 47V61" stroke="#49352F" stroke-width="4"/>
+    <path d="M333 48V60" stroke="#C4973C" stroke-width="3"/>
+
+    <!-- Tiny onboard LEDs -->
+    <rect x="375" y="67" width="13" height="8" rx="2" fill="#DEEB75" stroke="#CBED7A" stroke-width="2"/>
+    <rect x="375" y="84" width="13" height="8" rx="2" fill="#FFAD57"/>
+    <text x="391" y="75" font-family="monospace" font-size="8" fill="#E7FFF7">ON</text>
+  </g>
+
+  <!-- Solder spool -->
+  <g filter="url(#shadow)">
+    <ellipse cx="814" cy="462" rx="55" ry="19" fill="#85502F" opacity=".35"/>
+    <ellipse cx="813" cy="447" rx="52" ry="19" fill="#D75043" stroke="#873F36" stroke-width="4"/>
+    <path d="M773 382H853V439Q813 460 773 439Z" fill="url(#steel)" stroke="#596E76" stroke-width="3"/>
+    <g fill="none" stroke="#F1F5EF" stroke-width="3" opacity=".8">
+      <path d="M774 394Q813 411 852 394"/>
+      <path d="M774 402Q813 419 852 402"/>
+      <path d="M774 410Q813 427 852 410"/>
+      <path d="M774 418Q813 435 852 418"/>
+      <path d="M774 426Q813 443 852 426"/>
+      <path d="M774 434Q813 451 852 434"/>
+    </g>
+    <ellipse cx="813" cy="379" rx="52" ry="19" fill="#EB6B50" stroke="#984638" stroke-width="4"/>
+    <ellipse cx="813" cy="379" rx="34" ry="11" fill="#F79A6F"/>
+    <ellipse cx="813" cy="379" rx="15" ry="7" fill="#713C35"/>
+    <path d="M776 375Q791 365 817 366" fill="none" stroke="#FFC19A" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Solder wire feeding toward the joint -->
+  <path d="M782 417C729 398 716 448 657 444C598 440 566 455 504 483"
+    fill="none" stroke="#61767C" stroke-width="6" stroke-linecap="round"/>
+  <path d="M782 415C729 396 716 446 657 442C598 438 566 453 504 481"
+    fill="none" stroke="#E3EBE7" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Illuminated joint -->
+  <circle cx="504" cy="483" r="42" fill="url(#heat)"/>
+
+  <!-- Soldering iron -->
+  <g transform="translate(242 331) rotate(30)">
+    <rect x="-12" y="-13" width="49" height="26" rx="10" fill="#34444B" stroke="#223039" stroke-width="4"/>
+    <path d="M-1-10V10M9-10V10M19-10V10" stroke="#627078" stroke-width="3"/>
+
+    <!-- Handle -->
+    <rect x="19" y="-25" width="142" height="50" rx="22" fill="#DF6047" stroke="#703D32" stroke-width="5"/>
+    <path d="M38-14H142" stroke="#FFAC79" stroke-width="7" stroke-linecap="round"/>
+    <path d="M39 15H141" stroke="#A44037" stroke-width="7" stroke-linecap="round"/>
+    <rect x="109" y="-26" width="54" height="52" rx="9" fill="#2A4853" stroke="#22343C" stroke-width="4"/>
+    <g stroke="#527583" stroke-width="4">
+      <path d="M118-20V20M129-20V20M140-20V20M151-20V20"/>
+    </g>
+    <rect x="158" y="-29" width="14" height="58" rx="5" fill="#E6A333" stroke="#78532F" stroke-width="4"/>
+
+    <!-- Hot barrel -->
+    <path d="M172-12H249L264-7V7L249 12H172Z" fill="url(#steel)" stroke="#485B64" stroke-width="4"/>
+    <path d="M184-7H242" fill="none" stroke="#F2F5EC" stroke-width="4" stroke-linecap="round"/>
+    <path d="M185-11V11M198-11V11M211-11V11" stroke="#687D83" stroke-width="3"/>
+    <path d="M262-7L280-5L303 0L280 5L262 7Z" fill="#48575D" stroke="#34444A" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M282-3L303 0L282 3Z" fill="#E9A55A"/>
+  </g>
+
+  <!-- Paw gripping the iron -->
+  <path d="M209 343Q219 323 242 326L283 344Q309 338 326 357Q342 377 326 396Q312 414 286 403L258 388Q229 391 208 371Q196 358 209 343Z"
+    fill="url(#fur)" stroke="#593B30" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M273 344Q282 336 296 346Q310 359 299 370Q291 378 278 368L264 358"
+    fill="#F3C38B" stroke="#734A36" stroke-width="4.5" stroke-linecap="round"/>
+  <g stroke="#AE7755" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M302 381Q316 376 326 387"/>
+    <path d="M288 391Q299 387 309 400"/>
+    <path d="M221 355Q226 346 236 345"/>
+  </g>
+
+  <!-- Joint and sparks -->
+  <ellipse cx="504" cy="483" rx="8" ry="5.5" fill="#F5F2D1" stroke="#DCA34D" stroke-width="2"/>
+  <ellipse cx="502" cy="481" rx="4" ry="2" fill="#FFF"/>
+  <use href="#spark" transform="translate(519 464) scale(.8)"/>
+  <use href="#spark" transform="translate(488 460) scale(.55)"/>
+  <use href="#spark" transform="translate(528 487) scale(.48)"/>
+
+  <!-- Gentle rising solder smoke -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M507 465C487 445 540 431 521 409C499 381 552 373 545 349"
+      stroke="#FFF9E7" stroke-width="9" opacity=".8"/>
+    <path d="M518 455C541 437 538 426 531 415C515 393 565 386 558 361"
+      stroke="#FFF9E7" stroke-width="4" opacity=".55"/>
+    <path d="M545 336Q530 320 550 305" stroke="#FFF9E7" stroke-width="6" opacity=".55"/>
+  </g>
+
+  <!-- Loose components on the desk -->
+  <g transform="translate(112 548) rotate(-15)">
+    <path d="M-39 0H-15M15 0H45" stroke="#65747A" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <rect x="-18" y="-9" width="36" height="18" rx="7" fill="#F1CE97" stroke="#8E653D" stroke-width="3"/>
+    <path d="M-9-8V8M-2-8V8" stroke="#A54638" stroke-width="4"/>
+    <path d="M6-8V8" stroke="#6D4833" stroke-width="4"/>
+    <path d="M13-6V6" stroke="#D7A236" stroke-width="3"/>
+  </g>
+
+  <!-- Loose LED -->
+  <g transform="translate(229 535) rotate(22)">
+    <path d="M-5 5V45M6 5V37" stroke="#667C83" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-13 5V-11Q-13-27 0-27Q13-27 13-11V5Z" fill="#E94E43" stroke="#933A35" stroke-width="3.5"/>
+    <rect x="-16" y="2" width="32" height="7" rx="3" fill="#BF4239" stroke="#933A35" stroke-width="2"/>
+    <path d="M-7-6V-13Q-7-20 0-20" fill="none" stroke="#FFB29B" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Small decorative workshop sparkles -->
+  <g fill="#D49C48" opacity=".85">
+    <path d="M84 83Q86 100 101 102Q86 104 84 121Q82 104 67 102Q82 100 84 83Z"/>
+    <path d="M553 102Q555 116 567 118Q555 120 553 134Q551 120 539 118Q551 116 553 102Z"/>
+    <path d="M588 197Q589 208 599 209Q589 210 588 221Q587 210 577 209Q587 208 588 197Z"/>
+    <circle cx="111" cy="77" r="4"/>
+    <circle cx="572" cy="146" r="4"/>
+  </g>
+</svg>

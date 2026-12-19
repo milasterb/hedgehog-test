@@ -1,0 +1,291 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a1a2e"/>
+      <stop offset="100%" stop-color="#16213e"/>
+    </linearGradient>
+
+    <!-- Arduino Board Gradient -->
+    <linearGradient id="boardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00979D"/>
+      <stop offset="100%" stop-color="#005F63"/>
+    </linearGradient>
+
+    <!-- Soldering Iron Glow Gradient -->
+    <radialGradient id="ironGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="20%" stop-color="#ffcc00" stop-opacity="0.8"/>
+      <stop offset="60%" stop-color="#ff6600" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#ff6600" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Smoke Blur Filter -->
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="600" fill="url(#bgGradient)"/>
+  
+  <!-- Workbench Surface -->
+  <rect x="0" y="450" width="800" height="150" fill="#2d2d44"/>
+  <line x1="0" y1="450" x2="800" y2="450" stroke="#4a4a6a" stroke-width="2"/>
+
+  <!-- Ambient Background Glow -->
+  <circle cx="400" cy="350" r="300" fill="#ffffff" opacity="0.03"/>
+
+  <!-- ================= ARDUINO BOARD ================= -->
+  <g id="arduino" transform="translate(380, 250) rotate(10)">
+    <!-- Main PCB -->
+    <rect x="0" y="0" width="320" height="200" rx="10" fill="url(#boardGrad)" stroke="#003c3f" stroke-width="3"/>
+    
+    <!-- Mounting Holes -->
+    <circle cx="20" cy="20" r="8" fill="#16213e"/>
+    <circle cx="300" cy="20" r="8" fill="#16213e"/>
+    <circle cx="20" cy="180" r="8" fill="#16213e"/>
+    <circle cx="300" cy="180" r="8" fill="#16213e"/>
+    
+    <!-- USB Port -->
+    <rect x="-20" y="50" width="20" height="60" rx="3" fill="#b0b0b0" stroke="#808080" stroke-width="2"/>
+    <rect x="-15" y="60" width="10" height="40" fill="#333"/>
+    
+    <!-- Power Jack -->
+    <rect x="-15" y="140" width="15" height="40" rx="2" fill="#222" stroke="#111" stroke-width="2"/>
+    
+    <!-- Microcontroller Chip -->
+    <rect x="90" y="60" width="120" height="40" rx="4" fill="#1a1a1a"/>
+    <rect x="100" y="65" width="100" height="30" rx="2" fill="#2a2a2a"/>
+    
+    <!-- Chip Pins -->
+    <g fill="#ccc">
+      <!-- Top Pins -->
+      <rect x="95" y="55" width="5" height="5"/>
+      <rect x="110" y="55" width="5" height="5"/>
+      <rect x="125" y="55" width="5" height="5"/>
+      <rect x="140" y="55" width="5" height="5"/>
+      <rect x="155" y="55" width="5" height="5"/>
+      <rect x="170" y="55" width="5" height="5"/>
+      <rect x="185" y="55" width="5" height="5"/>
+      <rect x="200" y="55" width="5" height="5"/>
+      <!-- Bottom Pins -->
+      <rect x="95" y="100" width="5" height="5"/>
+      <rect x="110" y="100" width="5" height="5"/>
+      <rect x="125" y="100" width="5" height="5"/>
+      <rect x="140" y="100" width="5" height="5"/>
+      <rect x="155" y="100" width="5" height="5"/>
+      <rect x="170" y="100" width="5" height="5"/>
+      <rect x="185" y="100" width="5" height="5"/>
+      <rect x="200" y="100" width="5" height="5"/>
+    </g>
+    
+    <!-- Header Pins (Top) -->
+    <rect x="220" y="-10" width="80" height="15" rx="2" fill="#111"/>
+    <g fill="#ffd700">
+      <rect x="225" y="-8" width="4" height="11"/>
+      <rect x="235" y="-8" width="4" height="11"/>
+      <rect x="245" y="-8" width="4" height="11"/>
+      <rect x="255" y="-8" width="4" height="11"/>
+      <rect x="265" y="-8" width="4" height="11"/>
+      <rect x="275" y="-8" width="4" height="11"/>
+      <rect x="285" y="-8" width="4" height="11"/>
+    </g>
+    
+    <!-- Header Pins (Bottom) -->
+    <rect x="220" y="195" width="80" height="15" rx="2" fill="#111"/>
+    <g fill="#ffd700">
+      <rect x="225" y="197" width="4" height="11"/>
+      <rect x="235" y="197" width="4" height="11"/>
+      <rect x="245" y="197" width="4" height="11"/>
+      <rect x="255" y="197" width="4" height="11"/>
+      <rect x="265" y="197" width="4" height="11"/>
+      <rect x="275" y="197" width="4" height="11"/>
+      <rect x="285" y="197" width="4" height="11"/>
+    </g>
+
+    <!-- Header Pins (Left side) -->
+    <rect x="-10" y="30" width="15" height="60" rx="2" fill="#111"/>
+    <g fill="#ffd700">
+      <rect x="-8" y="35" width="11" height="4"/>
+      <rect x="-8" y="45" width="11" height="4"/>
+      <rect x="-8" y="55" width="11" height="4"/>
+      <rect x="-8" y="65" width="11" height="4"/>
+      <rect x="-8" y="75" width="11" height="4"/>
+    </g>
+
+    <!-- Gold Traces -->
+    <g stroke="#ffd700" stroke-width="2" fill="none" opacity="0.6">
+      <path d="M 220,35 L 210,35 L 180,60"/>
+      <path d="M 220,45 L 210,45 L 190,70"/>
+      <path d="M 220,55 L 210,55 L 200,80"/>
+      <path d="M 220,65 L 210,65 L 210,90"/>
+      <path d="M 220,75 L 210,75 L 220,100"/>
+      <path d="M 70,30 L 70,50"/>
+      <path d="M 80,30 L 80,50"/>
+      <path d="M 90,30 L 90,50"/>
+      <path d="M 70,120 L 70,150"/>
+      <path d="M 80,120 L 80,150"/>
+      <path d="M 90,120 L 90,150"/>
+      <path d="M 230,120 L 250,120 L 280,140"/>
+      <path d="M 230,130 L 250,130 L 290,150"/>
+      <path d="M 230,140 L 250,140 L 300,160"/>
+    </g>
+    
+    <!-- Through-hole Components -->
+    <!-- Resistor -->
+    <rect x="30" y="60" width="20" height="10" rx="2" fill="#c0c0c0"/>
+    <rect x="35" y="60" width="10" height="10" fill="#a06040"/>
+    <line x1="20" y1="65" x2="30" y2="65" stroke="#ccc" stroke-width="2"/>
+    <line x1="50" y1="65" x2="60" y2="65" stroke="#ccc" stroke-width="2"/>
+    
+    <!-- LED -->
+    <circle cx="40" cy="140" r="6" fill="#ff4444"/>
+    <circle cx="40" cy="140" r="3" fill="#ffaaaa"/>
+    <line x1="30" y1="140" x2="34" y2="140" stroke="#ccc" stroke-width="2"/>
+    <line x1="46" y1="140" x2="50" y2="140" stroke="#ccc" stroke-width="2"/>
+
+    <!-- Electrolytic Capacitor -->
+    <rect x="50" y="150" width="20" height="25" rx="5" fill="#1a1a1a"/>
+    <ellipse cx="60" cy="150" rx="10" ry="3" fill="#ccc"/>
+
+    <!-- Voltage Regulator -->
+    <rect x="200" y="120" width="30" height="40" rx="2" fill="#1a1a1a"/>
+    <rect x="205" y="115" width="5" height="5" fill="#ccc"/>
+    <rect x="215" y="115" width="5" height="5" fill="#ccc"/>
+    <rect x="225" y="115" width="5" height="5" fill="#ccc"/>
+
+    <!-- ICSP Header -->
+    <rect x="230" y="130" width="30" height="20" fill="#111"/>
+    <circle cx="235" cy="135" r="2" fill="#ffd700"/>
+    <circle cx="245" cy="135" r="2" fill="#ffd700"/>
+    <circle cx="255" cy="135" r="2" fill="#ffd700"/>
+    <circle cx="235" cy="145" r="2" fill="#ffd700"/>
+    <circle cx="245" cy="145" r="2" fill="#ffd700"/>
+    <circle cx="255" cy="145" r="2" fill="#ffd700"/>
+
+    <!-- Arduino Logo (Infinity Symbol) -->
+    <path d="M 30,170 C 20,160 10,160 10,170 C 10,180 20,180 30,170 C 40,160 50,160 50,170 C 50,180 40,180 30,170 Z" fill="#ffffff" opacity="0.8"/>
+  </g>
+
+  <!-- ================= HEDGEHOG ================= -->
+  <g id="hedgehog">
+    <!-- Main Spikes (Outer Layer) -->
+    <path d="M 210,450 
+             L 160,380 L 190,370 
+             L 140,300 L 180,310 
+             L 160,240 L 200,260 
+             L 220,190 L 250,230 
+             L 280,170 L 300,210 
+             L 340,160 L 350,200 
+             L 380,170 L 370,220 
+             L 400,220 L 370,260 
+             Q 390,380 330,450 Z" fill="#5c3a21"/>
+    
+    <!-- Additional Individual Spikes -->
+    <polygon points="280,170 260,120 290,160" fill="#5c3a21"/>
+    <polygon points="340,160 355,110 370,170" fill="#5c3a21"/>
+    <polygon points="160,240 130,210 165,230" fill="#5c3a21"/>
+    <polygon points="400,220 410,180 380,210" fill="#5c3a21"/>
+
+    <!-- Inner Spikes (Texture Layer) -->
+    <path d="M 230,420 
+             L 190,360 L 210,350 
+             L 180,290 L 210,300 
+             L 220,240 L 250,270 
+             L 270,220 L 290,260 
+             L 320,220 L 330,260 
+             L 360,240 L 350,280 Z" fill="#7a4e2d"/>
+
+    <!-- Main Body -->
+    <ellipse cx="300" cy="380" rx="90" ry="70" fill="#c48a5c"/>
+    
+    <!-- Head/Cheek Transition -->
+    <ellipse cx="340" cy="350" rx="50" ry="45" fill="#c48a5c"/>
+
+    <!-- Snout -->
+    <ellipse cx="380" cy="380" rx="45" ry="30" fill="#f5d5b5"/>
+
+    <!-- Nose -->
+    <circle cx="415" cy="375" r="10" fill="#1a1a1a"/>
+    <!-- Nose Highlight -->
+    <circle cx="412" cy="372" r="3" fill="white" opacity="0.6"/>
+
+    <!-- Eye -->
+    <circle cx="365" cy="355" r="9" fill="#1a1a1a"/>
+    <circle cx="368" cy="352" r="3" fill="white"/>
+
+    <!-- Eyebrow -->
+    <path d="M 355,345 Q 365,338 375,345" stroke="#1a1a1a" stroke-width="2" fill="none"/>
+
+    <!-- Smile -->
+    <path d="M 390,395 Q 400,405 410,395" stroke="#1a1a1a" stroke-width="2" fill="none"/>
+
+    <!-- Blush -->
+    <ellipse cx="385" cy="385" rx="8" ry="5" fill="#ff9999" opacity="0.6"/>
+
+    <!-- Ear -->
+    <circle cx="320" cy="315" r="18" fill="#c48a5c"/>
+    <circle cx="320" cy="315" r="10" fill="#e8a0a0"/>
+
+    <!-- Legs -->
+    <rect x="250" y="430" width="25" height="40" rx="10" fill="#c48a5c"/>
+    <rect x="310" y="430" width="25" height="40" rx="10" fill="#c48a5c"/>
+
+    <!-- Left Arm (Holding Solder) -->
+    <path d="M 340,420 Q 400,460 460,420" stroke="#c48a5c" stroke-width="22" stroke-linecap="round" fill="none"/>
+    <ellipse cx="460" cy="420" rx="12" ry="10" fill="#f5d5b5"/>
+
+    <!-- Right Arm (Holding Soldering Iron) -->
+    <path d="M 360,400 Q 430,420 480,360" stroke="#c48a5c" stroke-width="22" stroke-linecap="round" fill="none"/>
+    <ellipse cx="480" cy="360" rx="12" ry="10" fill="#f5d5b5"/>
+  </g>
+
+  <!-- ================= SOLDERING IRON & ACTION ================= -->
+  <g id="soldering-action">
+    <!-- Solder Wire -->
+    <path d="M 460,420 C 500,480 560,400 626,293" stroke="#d0d0d0" stroke-width="3" fill="none"/>
+
+    <!-- Soldering Iron Handle -->
+    <g transform="rotate(15 500 342)">
+      <rect x="470" y="330" width="60" height="25" rx="5" fill="#2c2c2c"/>
+      <!-- Handle Grip Lines -->
+      <line x1="480" y1="333" x2="480" y2="352" stroke="#555" stroke-width="2"/>
+      <line x1="490" y1="333" x2="490" y2="352" stroke="#555" stroke-width="2"/>
+      <line x1="500" y1="333" x2="500" y2="352" stroke="#555" stroke-width="2"/>
+      <line x1="510" y1="333" x2="510" y2="352" stroke="#555" stroke-width="2"/>
+      <line x1="520" y1="333" x2="520" y2="352" stroke="#555" stroke-width="2"/>
+    </g>
+
+    <!-- Iron Shaft -->
+    <line x1="530" y1="342" x2="590" y2="310" stroke="#b0b0b0" stroke-width="8" stroke-linecap="round"/>
+    
+    <!-- Tip Holder -->
+    <line x1="590" y1="310" x2="610" y2="300" stroke="#666" stroke-width="6" stroke-linecap="round"/>
+    
+    <!-- Iron Tip (Heated) -->
+    <line x1="610" y1="300" x2="626" y2="293" stroke="#ff6600" stroke-width="4" stroke-linecap="round"/>
+    
+    <!-- Molten Solder Joint -->
+    <circle cx="626" cy="293" r="4" fill="#ffcc00"/>
+
+    <!-- Soldering Glow Effect -->
+    <circle cx="626" cy="293" r="50" fill="url(#ironGlow)"/>
+    
+    <!-- Sparks / Tiny Particles -->
+    <circle cx="630" cy="288" r="1.5" fill="#ffffff" opacity="0.8"/>
+    <circle cx="620" cy="285" r="2" fill="#ffffff" opacity="0.9"/>
+    <circle cx="635" cy="298" r="1" fill="#ffffff" opacity="0.7"/>
+    <circle cx="618" cy="300" r="1.5" fill="#ffffff" opacity="0.8"/>
+
+    <!-- Smoke / Fumes -->
+    <circle cx="626" cy="260" r="15" fill="#ffffff" opacity="0.15" filter="url(#blur)"/>
+    <circle cx="640" cy="230" r="25" fill="#ffffff" opacity="0.1" filter="url(#blur)"/>
+    <circle cx="610" cy="200" r="35" fill="#ffffff" opacity="0.08" filter="url(#blur)"/>
+    <circle cx="650" cy="170" r="45" fill="#ffffff" opacity="0.05" filter="url(#blur)"/>
+    
+    <!-- Background Smoke -->
+    <circle cx="580" cy="220" r="40" fill="#ffffff" opacity="0.04" filter="url(#blur)"/>
+    <circle cx="680" cy="240" r="30" fill="#ffffff" opacity="0.04" filter="url(#blur)"/>
+  </g>
+</svg>

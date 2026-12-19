@@ -1,0 +1,107 @@
+{
+  "J-XBE6": {
+    "model": "anthropic/claude-fable-5.2",
+    "label": "Claude Fable 5.2",
+    "run": 2
+  },
+  "J-ZYN7": {
+    "model": "anthropic/claude-fable-5.2",
+    "label": "Claude Fable 5.2",
+    "run": 3
+  },
+  "J-J85M": {
+    "model": "anthropic/claude-opus-5.5",
+    "label": "Claude Opus 5.5",
+    "run": 1
+  },
+  "J-2PDY": {
+    "model": "anthropic/claude-opus-5.5",
+    "label": "Claude Opus 5.5",
+    "run": 2
+  },
+  "J-ZD65": {
+    "model": "anthropic/claude-opus-5.5",
+    "label": "Claude Opus 5.5",
+    "run": 3
+  },
+  "J-BRT7": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "label": "Claude Sonnet 5.5",
+    "run": 1
+  },
+  "J-K3UT": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "label": "Claude Sonnet 5.5",
+    "run": 2
+  },
+  "J-ZUQ9": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "label": "Claude Sonnet 5.5",
+    "run": 3
+  },
+  "J-Y9BT": {
+    "model": "openai/gpt-6.3-astra",
+    "label": "GPT-6.3 Astra",
+    "run": 1
+  },
+  "J-GUSA": {
+    "model": "openai/gpt-6.3-astra",
+    "label": "GPT-6.3 Astra",
+    "run": 2
+  },
+  "J-Y7V3": {
+    "model": "openai/gpt-6.3-astra",
+    "label": "GPT-6.3 Astra",
+    "run": 3
+  },
+  "J-RR7S": {
+    "model": "google/gemini-4-neon",
+    "label": "Gemini 4 Neon",
+    "run": 1
+  },
+  "J-HQZ3": {
+    "model": "google/gemini-4-neon",
+    "label": "Gemini 4 Neon",
+    "run": 2
+  },
+  "J-LMM5": {
+    "model": "google/gemini-4-neon",
+    "label": "Gemini 4 Neon",
+    "run": 3
+  },
+  "J-PWVJ": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "label": "DeepSeek V4.1 Flash",
+    "run": 1
+  },
+  "J-9BRE": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "label": "DeepSeek V4.1 Flash",
+    "run": 2
+  },
+  "J-VWBQ": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "label": "DeepSeek V4.1 Flash",
+    "run": 3
+  },
+  "J-QQEU": {
+    "model": "moonshotai/kimi-k3.1-pro",
+    "label": "Kimi K3.1 Pro",
+    "run": 1
+  },
+  "J-G9MK": {
+    "model": "moonshotai/kimi-k3.1-pro",
+    "label": "Kimi K3.1 Pro",
+    "run": 2
+  },
+  "J-HLKP": {
+    "model": "moonshotai/kimi-k3.1-pro",
+    "label": "Kimi K3.1 Pro",
+    "run": 3
+  },
+  "J-4XSU": {
+    "model": "z-ai/glm-5.3-flash",
+    "label": "GLM 5.3 Flash",
+    "run": 1
+  }
+}

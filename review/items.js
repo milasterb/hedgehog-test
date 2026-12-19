@@ -1,0 +1,1 @@
+window.ITEMS = ["J-VWBQ", "J-G9MK", "J-BRT7", "J-RR7S", "J-2PDY", "J-HLKP", "J-ZUQ9", "J-GUSA", "J-QQEU", "J-LMM5", "J-K3UT", "J-9BRE", "J-Y7V3", "J-4XSU", "J-HQZ3", "J-XBE6", "J-J85M", "J-Y9BT", "J-ZD65", "J-PWVJ", "J-ZYN7"];

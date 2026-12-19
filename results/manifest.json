@@ -1,0 +1,428 @@
+{
+  "prompt": "Generate an SVG of a hedgehog soldering components onto an Arduino board.",
+  "runs": 3,
+  "attempts": {
+    "anthropic/claude-fable-5.2#1": {
+      "model": "anthropic/claude-fable-5.2",
+      "label": "Claude Fable 5.2",
+      "run": 1,
+      "max_tokens": 32000,
+      "timestamp": "2026-12-19T15:30:26+00:00",
+      "truncated_attempts": [
+        {
+          "completion_tokens": 16000,
+          "cost_usd": 0.64028,
+          "provider": "Anthropic",
+          "seconds": 199.3,
+          "timestamp": "2026-12-19T14:32:35+00:00",
+          "max_tokens": 16000
+        }
+      ],
+      "status": "no_svg",
+      "finish_reason": "length",
+      "provider": "Anthropic",
+      "prompt_tokens": 35,
+      "completion_tokens": 32000,
+      "cost_usd": 1.28028,
+      "seconds": 379.9
+    },
+    "anthropic/claude-fable-5.2#2": {
+      "model": "anthropic/claude-fable-5.2",
+      "label": "Claude Fable 5.2",
+      "run": 2,
+      "max_tokens": 32000,
+      "timestamp": "2026-12-19T15:30:26+00:00",
+      "truncated_attempts": [
+        {
+          "completion_tokens": 16000,
+          "cost_usd": 0.64028,
+          "provider": "Anthropic",
+          "seconds": 211.2,
+          "timestamp": "2026-12-19T14:35:54+00:00",
+          "max_tokens": 16000
+        }
+      ],
+      "status": "ok",
+      "finish_reason": "stop",
+      "provider": "Azure",
+      "prompt_tokens": 35,
+      "completion_tokens": 30707,
+      "cost_usd": 1.22856,
+      "seconds": 341.8
+    },
+    "anthropic/claude-fable-5.2#3": {
+      "model": "anthropic/claude-fable-5.2",
+      "label": "Claude Fable 5.2",
+      "run": 3,
+      "max_tokens": 32000,
+      "timestamp": "2026-12-19T15:30:26+00:00",
+      "truncated_attempts": [
+        {
+          "completion_tokens": 16000,
+          "cost_usd": 0.64028,
+          "provider": "Azure",
+          "seconds": 205.8,
+          "timestamp": "2026-12-19T14:39:26+00:00",
+          "max_tokens": 16000
+        }
+      ],
+      "status": "ok",
+      "finish_reason": "stop",
+      "provider": "Anthropic",
+      "prompt_tokens": 35,
+      "completion_tokens": 28086,
+      "cost_usd": 1.12372,
+      "seconds": 316.0
+    },
+    "anthropic/claude-opus-5.5#1": {
+      "model": "anthropic/claude-opus-5.5",
+      "label": "Claude Opus 5.5",
+      "run": 1,
+      "timestamp": "2026-12-19T14:42:51+00:00",
+      "status": "ok",
+      "finish_reason": "stop",
+      "provider": "Claude Platform on AWS",
+      "prompt_tokens": 35,
+      "completion_tokens": 8689,
+      "cost_usd": 0.17392,
+      "seconds": 79.6
+    },
+    "anthropic/claude-opus-5.5#2": {
+      "model": "anthropic/claude-opus-5.5",
+      "label": "Claude Opus 5.5",
+      "run": 2,
+      "timestamp": "2026-12-19T14:44:11+00:00",
+      "status": "ok",
+      "finish_reason": "stop",
+      "provider": "Claude Platform on AWS",
+      "prompt_tokens": 35,
+      "completion_tokens": 8602,
+      "cost_usd": 0.17218,
+      "seconds": 79.8
+    },
+    "anthropic/claude-opus-5.5#3": {
+      "model": "anthropic/claude-opus-5.5",
+      "label": "Claude Opus 5.5",
+      "run": 3,
+      "timestamp": "2026-12-19T14:45:31+00:00",
+      "status": "ok",
+      "finish_reason": "stop",
+      "provider": "Claude Platform on AWS",
+      "prompt_tokens": 35,
+      "completion_tokens": 10110,
+      "cost_usd": 0.20234,
+      "seconds": 92.8
+    },
+    "anthropic/claude-sonnet-5.5#1": {
+      "model": "anthropic/claude-sonnet-5.5",
+      "label": "Claude Sonnet 5.5",
+      "run": 1,
+      "timestamp": "2026-12-19T14:47:04+00:00",
+      "status": "ok",
+      "finish_reason": "stop",
+      "provider": "Claude Platform on AWS",
+      "prompt_tokens": 35,
+      "completion_tokens": 10360,
+      "cost_usd": 0.10367,
+      "seconds": 74.2
+    },
+    "anthropic/claude-sonnet-5.5#2": {
+      "model": "anthropic/claude-sonnet-5.5",
+      "label": "Claude Sonnet 5.5",
+      "run": 2,
+      "timestamp": "2026-12-19T14:48:18+00:00",
+      "status": "ok",
+      "finish_reason": "stop",
+      "provider": "Claude Platform on AWS",
+      "prompt_tokens": 35,
+      "completion_tokens": 15080,
+      "cost_usd": 0.15087,
+      "seconds": 116.1
+    },
+    "anthropic/claude-sonnet-5.5#3": {
+      "model": "anthropic/claude-sonnet-5.5",
+      "label": "Claude Sonnet 5.5",
+      "run": 3,
+      "timestamp": "2026-12-19T14:50:14+00:00",
+      "status": "ok",
+      "finish_reason": "stop",
+      "provider": "Claude Platform on AWS",
+      "prompt_tokens": 35,
+      "completion_tokens": 10497,
+      "cost_usd": 0.10504,
+      "seconds": 75.9
+    },
+    "openai/gpt-6.3-astra#1": {
+      "model": "openai/gpt-6.3-astra",
+      "label": "GPT-6.3 Astra",
+      "run": 1,
+      "timestamp": "2026-12-19T14:51:30+00:00",
+      "status": "ok",
+      "finish_reason": "stop",
+      "provider": "OpenAI",
+      "prompt_tokens": 22,
+      "completion_tokens": 8715,
+      "cost_usd": 0.34878,
+      "seconds": 118.5
+    },
+    "openai/gpt-6.3-astra#2": {
+      "model": "openai/gpt-6.3-astra",
+      "label": "GPT-6.3 Astra",
+      "run": 2,
+      "timestamp": "2026-12-19T14:53:28+00:00",
+      "status": "ok",
+      "finish_reason": "stop",
+      "provider": "OpenAI",
+      "prompt_tokens": 22,
+      "completion_tokens": 9874,
+      "cost_usd": 0.39514,
+      "seconds": 131.7
+    },
+    "openai/gpt-6.3-astra#3": {
+      "model": "openai/gpt-6.3-astra",
+      "label": "GPT-6.3 Astra",
+      "run": 3,
+      "timestamp": "2026-12-19T14:55:40+00:00",
+      "status": "ok",
+      "finish_reason": "stop",
+      "provider": "OpenAI",
+      "prompt_tokens": 22,
+      "completion_tokens": 9907,
+      "cost_usd": 0.39646,
+      "seconds": 132.7
+    },
+    "google/gemini-4-neon#1": {
+      "model": "google/gemini-4-neon",
+      "label": "Gemini 4 Neon",
+      "run": 1,
+      "max_tokens": 32000,
+      "timestamp": "2026-12-19T15:30:26+00:00",
+      "truncated_attempts": [
+        {
+          "completion_tokens": 16000,
+          "cost_usd": 0.24014,
+          "provider": "Google",
+          "seconds": 160.6,
+          "timestamp": "2026-12-19T14:57:53+00:00",
+          "max_tokens": 16000
+        }
+      ],
+      "status": "ok",
+      "finish_reason": "stop",
+      "provider": "Google",
+      "prompt_tokens": 47,
+      "completion_tokens": 22827,
+      "cost_usd": 0.34255,
+      "seconds": 217.4
+    },
+    "google/gemini-4-neon#2": {
+      "model": "google/gemini-4-neon",
+      "label": "Gemini 4 Neon",
+      "run": 2,
+      "max_tokens": 32000,
+      "timestamp": "2026-12-19T15:30:26+00:00",
+      "truncated_attempts": [
+        {
+          "completion_tokens": 16000,
+          "cost_usd": 0.24014,
+          "provider": "Google",
+          "seconds": 149.6,
+          "timestamp": "2026-12-19T15:00:33+00:00",
+          "max_tokens": 16000
+        }
+      ],
+      "status": "ok",
+      "finish_reason": "stop",
+      "provider": "Google",
+      "prompt_tokens": 47,
+      "completion_tokens": 27242,
+      "cost_usd": 0.40877,
+      "seconds": 206.6
+    },
+    "google/gemini-4-neon#3": {
+      "model": "google/gemini-4-neon",
+      "label": "Gemini 4 Neon",
+      "run": 3,
+      "max_tokens": 32000,
+      "timestamp": "2026-12-19T15:30:26+00:00",
+      "truncated_attempts": [
+        {
+          "completion_tokens": 16000,
+          "cost_usd": 0.24014,
+          "provider": "Google",
+          "seconds": 150.0,
+          "timestamp": "2026-12-19T15:03:03+00:00",
+          "max_tokens": 16000
+        }
+      ],
+      "status": "ok",
+      "finish_reason": "stop",
+      "provider": "Google",
+      "prompt_tokens": 47,
+      "completion_tokens": 28544,
+      "cost_usd": 0.4283,
+      "seconds": 284.0
+    },
+    "deepseek/deepseek-v4.1-flash#1": {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "label": "DeepSeek V4.1 Flash",
+      "run": 1,
+      "timestamp": "2026-12-19T15:05:33+00:00",
+      "status": "ok",
+      "finish_reason": "stop",
+      "provider": "DeepInfra",
+      "prompt_tokens": 45,
+      "completion_tokens": 12536,
+      "cost_usd": 0.00791,
+      "seconds": 45.6
+    },
+    "deepseek/deepseek-v4.1-flash#2": {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "label": "DeepSeek V4.1 Flash",
+      "run": 2,
+      "timestamp": "2026-12-19T15:06:19+00:00",
+      "status": "ok",
+      "finish_reason": "stop",
+      "provider": "InferenceNet",
+      "prompt_tokens": 19,
+      "completion_tokens": 13308,
+      "cost_usd": 0.00799,
+      "seconds": 48.6
+    },
+    "deepseek/deepseek-v4.1-flash#3": {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "label": "DeepSeek V4.1 Flash",
+      "run": 3,
+      "timestamp": "2026-12-19T15:07:07+00:00",
+      "status": "ok",
+      "finish_reason": "stop",
+      "provider": "Together",
+      "prompt_tokens": 45,
+      "completion_tokens": 15248,
+      "cost_usd": 0.01831,
+      "seconds": 29.8
+    },
+    "moonshotai/kimi-k3.1-pro#1": {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "label": "Kimi K3.1 Pro",
+      "run": 1,
+      "max_tokens": 32000,
+      "timestamp": "2026-12-19T15:30:26+00:00",
+      "truncated_attempts": [
+        {
+          "completion_tokens": 16000,
+          "cost_usd": 0.19222,
+          "provider": "PrimaLabs",
+          "seconds": 95.9,
+          "timestamp": "2026-12-19T15:07:37+00:00",
+          "max_tokens": 16000
+        }
+      ],
+      "status": "ok",
+      "finish_reason": "stop",
+      "provider": "Particle AI",
+      "prompt_tokens": 99,
+      "completion_tokens": 13193,
+      "cost_usd": 0.15592,
+      "seconds": 96.5
+    },
+    "moonshotai/kimi-k3.1-pro#2": {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "label": "Kimi K3.1 Pro",
+      "run": 2,
+      "timestamp": "2026-12-19T15:09:13+00:00",
+      "status": "ok",
+      "finish_reason": "stop",
+      "provider": "Relace",
+      "prompt_tokens": 102,
+      "completion_tokens": 15237,
+      "cost_usd": 0.12193,
+      "seconds": 118.1
+    },
+    "moonshotai/kimi-k3.1-pro#3": {
+      "model": "moonshotai/kimi-k3.1-pro",
+      "label": "Kimi K3.1 Pro",
+      "run": 3,
+      "timestamp": "2026-12-19T15:11:11+00:00",
+      "status": "ok",
+      "finish_reason": "stop",
+      "provider": "Alibaba",
+      "prompt_tokens": 99,
+      "completion_tokens": 12943,
+      "cost_usd": 0.14907,
+      "seconds": 268.4
+    },
+    "z-ai/glm-5.3-flash#1": {
+      "model": "z-ai/glm-5.3-flash",
+      "label": "GLM 5.3 Flash",
+      "run": 1,
+      "max_tokens": 32000,
+      "timestamp": "2026-12-19T15:30:26+00:00",
+      "truncated_attempts": [
+        {
+          "completion_tokens": 16000,
+          "cost_usd": 0.00384,
+          "provider": "Wafer",
+          "seconds": 204.2,
+          "timestamp": "2026-12-19T15:15:39+00:00",
+          "max_tokens": 16000
+        }
+      ],
+      "status": "ok",
+      "finish_reason": "stop",
+      "provider": "Cohere",
+      "prompt_tokens": 27,
+      "completion_tokens": 26930,
+      "cost_usd": 0.00647,
+      "seconds": 91.3
+    },
+    "z-ai/glm-5.3-flash#2": {
+      "model": "z-ai/glm-5.3-flash",
+      "label": "GLM 5.3 Flash",
+      "run": 2,
+      "max_tokens": 32000,
+      "timestamp": "2026-12-19T15:30:26+00:00",
+      "truncated_attempts": [
+        {
+          "completion_tokens": 16000,
+          "cost_usd": 0.008,
+          "provider": "BaseTen",
+          "seconds": 102.8,
+          "timestamp": "2026-12-19T15:19:04+00:00",
+          "max_tokens": 16000
+        }
+      ],
+      "status": "no_svg",
+      "finish_reason": "length",
+      "provider": "Wafer",
+      "prompt_tokens": 27,
+      "completion_tokens": 32000,
+      "cost_usd": 0.00589,
+      "seconds": 306.4
+    },
+    "z-ai/glm-5.3-flash#3": {
+      "model": "z-ai/glm-5.3-flash",
+      "label": "GLM 5.3 Flash",
+      "run": 3,
+      "max_tokens": 32000,
+      "timestamp": "2026-12-19T15:30:26+00:00",
+      "truncated_attempts": [
+        {
+          "completion_tokens": 16000,
+          "cost_usd": 0.008,
+          "provider": "Modal",
+          "seconds": 138.7,
+          "timestamp": "2026-12-19T15:20:46+00:00",
+          "max_tokens": 16000
+        }
+      ],
+      "status": "no_svg",
+      "finish_reason": "length",
+      "provider": "Fireworks",
+      "prompt_tokens": 27,
+      "completion_tokens": 32000,
+      "cost_usd": 0.012,
+      "seconds": 184.3
+    }
+  }
+}

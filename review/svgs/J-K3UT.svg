@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 640" width="800" height="640">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6eef4"/>
+      <stop offset="1" stop-color="#cfdce6"/>
+    </linearGradient>
+    <linearGradient id="bench" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c4915c"/>
+      <stop offset="1" stop-color="#8d5c34"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3b0" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#fff3b0" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#fff2a0"/>
+      <stop offset="0.4" stop-color="#ff9a2e" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="peg" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="2.2" fill="#b4c3cf"/>
+    </pattern>
+    <polygon id="spA" points="218,310 230,245 242,310"/>
+    <polygon id="spB" points="220,305 230,260 240,305"/>
+  </defs>
+
+  
+  <rect width="800" height="470" fill="url(#wall)"/>
+  <rect width="800" height="470" fill="url(#peg)"/>
+
+  
+  <rect x="40" y="40" width="180" height="52" rx="8" fill="#2f4858"/>
+  <rect x="46" y="46" width="168" height="40" rx="5" fill="none" stroke="#f6c744" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="130" y="73" font-family="Verdana, sans-serif" font-size="18" font-weight="bold" fill="#f6c744" text-anchor="middle">SOLDER CLUB</text>
+
+  
+  <polygon points="625,100 675,100 780,470 520,470" fill="url(#beam)"/>
+  <line x1="650" y1="0" x2="650" y2="62" stroke="#444" stroke-width="3"/>
+  <path d="M615,102 Q650,40 685,102 Z" fill="#f2b134" stroke="#c98a12" stroke-width="3"/>
+  <ellipse cx="650" cy="102" rx="35" ry="5" fill="#fff3b0"/>
+
+  
+  <rect x="0" y="470" width="800" height="170" fill="url(#bench)"/>
+  <rect x="0" y="470" width="800" height="8" fill="#a6743f"/>
+  <g stroke="#7a4d2a" stroke-opacity="0.45" stroke-width="2">
+    <line x1="0" y1="530" x2="800" y2="530"/>
+    <line x1="0" y1="595" x2="800" y2="595"/>
+  </g>
+
+  
+  <g transform="translate(690,520)">
+    <ellipse cx="0" cy="8" rx="38" ry="18" fill="#000" opacity="0.2"/>
+    <ellipse cx="0" cy="0" rx="34" ry="18" fill="#c9ced3" stroke="#7d868e" stroke-width="2"/>
+    <ellipse cx="0" cy="0" rx="26" ry="13" fill="#9aa3ab"/>
+    <ellipse cx="0" cy="0" rx="16" ry="8" fill="#d8dce0"/>
+    <ellipse cx="0" cy="0" rx="6" ry="3" fill="#555"/>
+    <path d="M-22,-8 Q-50,-20 -70,-6" fill="none" stroke="#aeb6bd" stroke-width="2.5"/>
+  </g>
+
+  
+  <ellipse cx="250" cy="476" rx="150" ry="11" fill="#000" opacity="0.18"/>
+
+  
+  <g fill="#3f2a1b" stroke="#3f2a1b" stroke-width="1" stroke-linejoin="round">
+    <use href="#spA" xlink:href="#spA" transform="rotate(-126 230 385)"/>
+    <use href="#spA" xlink:href="#spA" transform="rotate(-114 230 385)"/>
+    <use href="#spA" xlink:href="#spA" transform="rotate(-102 230 385)"/>
+    <use href="#spA" xlink:href="#spA" transform="rotate(-90 230 385)"/>
+    <use href="#spA" xlink:href="#spA" transform="rotate(-78 230 385)"/>
+    <use href="#spA" xlink:href="#spA" transform="rotate(-66 230 385)"/>
+    <use href="#spA" xlink:href="#spA" transform="rotate(-54 230 385)"/>
+    <use href="#spA" xlink:href="#spA" transform="rotate(-42 230 385)"/>
+    <use href="#spA" xlink:href="#spA" transform="rotate(-30 230 385)"/>
+    <use href="#spA" xlink:href="#spA" transform="rotate(-18 230 385)"/>
+    <use href="#spA" xlink:href="#spA" transform="rotate(-6 230 385)"/>
+    <use href="#spA" xlink:href="#spA" transform="rotate(6 230 385)"/>
+    <use href="#spA" xlink:href="#spA" transform="rotate(18 230 385)"/>
+    <use href="#spA" xlink:href="#spA" transform="rotate(30 230 385)"/>
+    <use href="#spA" xlink:href="#spA" transform="rotate(42 230 385)"/>
+    <use href="#spA" xlink:href="#spA" transform="rotate(54 230 385)"/>
+    <use href="#spA" xlink:href="#spA" transform="rotate(66 230 385)"/>
+    <use href="#spA" xlink:href="#spA" transform="rotate(78 230 385)"/>
+  </g>
+  <g fill="#6b4a31" stroke="#6b4a31" stroke-width="1" stroke-linejoin="round">
+    <use href="#spB" xlink:href="#spB" transform="rotate(-120 230 385)"/>
+    <use href="#spB" xlink:href="#spB" transform="rotate(-108 230 385)"/>
+    <use href="#spB" xlink:href="#spB" transform="rotate(-96 230 385)"/>
+    <use href="#spB" xlink:href="#spB" transform="rotate(-84 230 385)"/>
+    <use href="#spB" xlink:href="#spB" transform="rotate(-72 230 385)"/>
+    <use href="#spB" xlink:href="#spB" transform="rotate(-60 230 385)"/>
+    <use href="#spB" xlink:href="#spB" transform="rotate(-48 230 385)"/>
+    <use href="#spB" xlink:href="#spB" transform="rotate(-36 230 385)"/>
+    <use href="#spB" xlink:href="#spB" transform="rotate(-24 230 385)"/>
+    <use href="#spB" xlink:href="#spB" transform="rotate(-12 230 385)"/>
+    <use href="#spB" xlink:href="#spB" transform="rotate(0 230 385)"/>
+    <use href="#spB" xlink:href="#spB" transform="rotate(12 230 385)"/>
+    <use href="#spB" xlink:href="#spB" transform="rotate(24 230 385)"/>
+    <use href="#spB" xlink:href="#spB" transform="rotate(36 230 385)"/>
+    <use href="#spB" xlink:href="#spB" transform="rotate(48 230 385)"/>
+    <use href="#spB" xlink:href="#spB" transform="rotate(60 230 385)"/>
+    <use href="#spB" xlink:href="#spB" transform="rotate(72 230 385)"/>
+  </g>
+
+  
+  <ellipse cx="230" cy="385" rx="105" ry="85" fill="#58402c"/>
+  <ellipse cx="290" cy="425" rx="50" ry="42" fill="#e8c9a0"/>
+
+  
+  <ellipse cx="205" cy="469" rx="24" ry="10" fill="#d9ac7b"/>
+  <ellipse cx="290" cy="469" rx="24" ry="10" fill="#d9ac7b"/>
+
+  
+  <path d="M345,425 Q405,430 438,498" fill="none" stroke="#b98a5a" stroke-width="19" stroke-linecap="round"/>
+  <path d="M345,425 Q405,430 438,498" fill="none" stroke="#e8c9a0" stroke-width="15" stroke-linecap="round"/>
+
+  
+  <path d="M300,365 Q315,335 360,340 Q395,350 420,400 Q418,415 395,428 Q350,450 305,430 Z" fill="#e8c9a0" stroke="#b98a5a" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="318" cy="352" r="13" fill="#d9ac7b" stroke="#b98a5a" stroke-width="2"/>
+  <circle cx="318" cy="352" r="7" fill="#f2a6a6"/>
+  <circle cx="388" cy="414" r="9" fill="#f5a3a3" opacity="0.6"/>
+  <circle cx="419" cy="402" r="8" fill="#1d1d1d"/>
+  <circle cx="416" cy="399" r="2.5" fill="#fff" opacity="0.8"/>
+  <path d="M388,424 Q400,433 410,421" fill="none" stroke="#5a3e2b" stroke-width="2.5" stroke-linecap="round"/>
+
+  
+  <circle cx="375" cy="380" r="5.5" fill="#111"/>
+  <circle cx="377" cy="378" r="1.8" fill="#fff"/>
+  <path d="M356,378 Q325,368 300,380" fill="none" stroke="#2d3748" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="373" cy="379" r="18" fill="#bfe9ff" fill-opacity="0.45" stroke="#2b6cb0" stroke-width="5"/>
+  <path d="M362,370 Q368,364 377,365" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+
+  
+  <g transform="translate(250,505) scale(1,0.5)">
+    <rect x="4" y="14" width="340" height="220" rx="10" fill="#000" opacity="0.25"/>
+    <rect x="0" y="12" width="340" height="220" rx="10" fill="#055b61"/>
+    <rect x="0" y="0" width="340" height="220" rx="10" fill="#0a8f96" stroke="#07747a" stroke-width="2"/>
+
+    
+    <rect x="-12" y="25" width="62" height="60" rx="3" fill="#cfd3d7" stroke="#8a9299" stroke-width="2"/>
+    <rect x="-4" y="35" width="40" height="40" fill="#aab1b7"/>
+    <rect x="-12" y="140" width="56" height="48" rx="3" fill="#222"/>
+    <circle cx="14" cy="164" r="9" fill="#555"/>
+
+    
+    <rect x="110" y="8" width="190" height="14" fill="#1b1b1b"/>
+    <line x1="116" y1="15" x2="296" y2="15" stroke="#e5b93c" stroke-width="6" stroke-dasharray="6 6"/>
+    <rect x="100" y="198" width="220" height="14" fill="#1b1b1b"/>
+    <line x1="106" y1="205" x2="316" y2="205" stroke="#e5b93c" stroke-width="6" stroke-dasharray="6 6"/>
+
+    
+    <rect x="62" y="12" width="26" height="26" rx="3" fill="#ddd"/>
+    <circle cx="75" cy="25" r="9" fill="#d62828"/>
+
+    
+    <rect x="190" y="88" width="110" height="38" rx="3" fill="#1c1c1c"/>
+    <line x1="194" y1="88" x2="296" y2="88" stroke="#aaa" stroke-width="4" stroke-dasharray="4 4"/>
+    <line x1="194" y1="126" x2="296" y2="126" stroke="#aaa" stroke-width="4" stroke-dasharray="4 4"/>
+    <circle cx="200" cy="98" r="3" fill="#555"/>
+
+    
+    <ellipse cx="205" cy="58" rx="14" ry="9" fill="none" stroke="#fff" stroke-width="3"/>
+    <ellipse cx="233" cy="58" rx="14" ry="9" fill="none" stroke="#fff" stroke-width="3"/>
+    <text x="190" y="170" font-family="Verdana, sans-serif" font-size="26" font-weight="bold" fill="#fff">UNO</text>
+
+    
+    <rect x="115" y="110" width="40" height="18" rx="8" fill="#c9ced3" stroke="#8a9299" stroke-width="2"/>
+    <circle cx="70" cy="125" r="10" fill="#222"/><rect x="66" y="115" width="5" height="20" fill="#bbb"/>
+    <circle cx="70" cy="155" r="10" fill="#222"/><rect x="66" y="145" width="5" height="20" fill="#bbb"/>
+    <rect x="310" y="60" width="12" height="9" fill="#f7d44a"/>
+    <rect x="310" y="80" width="12" height="9" fill="#4ade80"/>
+    <rect x="310" y="100" width="12" height="9" fill="#f7d44a"/>
+
+    
+    <circle cx="104" cy="70" r="8" fill="#e5b93c"/>
+    <circle cx="154" cy="70" r="8" fill="#e5b93c"/>
+    <line x1="104" y1="70" x2="120" y2="70" stroke="#d0d0d0" stroke-width="3"/>
+    <line x1="140" y1="70" x2="154" y2="70" stroke="#d0d0d0" stroke-width="3"/>
+    <rect x="116" y="60" width="28" height="20" rx="8" fill="#e3c48f" stroke="#b48e52" stroke-width="1.5"/>
+    <rect x="122" y="60" width="4" height="20" fill="#c0392b"/>
+    <rect x="129" y="60" width="4" height="20" fill="#6c3483"/>
+    <rect x="136" y="60" width="4" height="20" fill="#7b4a1e"/>
+    <ellipse cx="104" cy="70" rx="7" ry="6" fill="#d9dde0"/>
+    <ellipse cx="154" cy="70" rx="9" ry="8" fill="#e8ebee" stroke="#9aa3ab" stroke-width="1.5"/>
+    <ellipse cx="151" cy="66" rx="3" ry="2.5" fill="#fff"/>
+  </g>
+
+  
+  <path d="M478,462 Q462,480 440,496 Q420,512 406,536" fill="none" stroke="#b8bfc6" stroke-width="3" stroke-linecap="round"/>
+
+  
+  <g transform="translate(404,538) rotate(50)">
+    <polygon points="0,0 -26,-4.5 -26,4.5" fill="#9ea6ad" stroke="#6c747b" stroke-width="1.5"/>
+    <rect x="-52" y="-5" width="26" height="10" fill="#c4c9ce" stroke="#6c747b" stroke-width="1.5"/>
+    <rect x="-118" y="-10" width="68" height="20" rx="8" fill="#e04b2b" stroke="#9c2d15" stroke-width="2"/>
+    <rect x="-105" y="-10" width="6" height="20" fill="#9c2d15"/>
+    <rect x="-90" y="-10" width="6" height="20" fill="#9c2d15"/>
+    <rect x="-75" y="-10" width="6" height="20" fill="#9c2d15"/>
+  </g>
+  
+  <circle cx="404" cy="538" r="16" fill="url(#glow)"/>
+  
+  <g stroke="#fff6b0" stroke-width="2" stroke-linecap="round">
+    <line x1="420" y1="522" x2="428" y2="515"/>
+    <line x1="418" y1="548" x2="428" y2="552"/>
+    <line x1="392" y1="520" x2="388" y2="511"/>
+  </g>
+
+  
+  <path d="M402,524 C414,506 392,496 404,478 S392,452 404,436" fill="none" stroke="#ffffff" stroke-opacity="0.75" stroke-width="5" stroke-linecap="round"/>
+  <path d="M414,526 C426,512 410,504 420,490" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round"/>
+
+  
+  <path d="M322,425 Q330,468 360,494" fill="none" stroke="#b98a5a" stroke-width="19" stroke-linecap="round"/>
+  <path d="M322,425 Q330,468 360,494" fill="none" stroke="#e8c9a0" stroke-width="15" stroke-linecap="round"/>
+  <circle cx="362" cy="496" r="11" fill="#e8c9a0" stroke="#b98a5a" stroke-width="2.5"/>
+  
+  <circle cx="440" cy="498" r="9" fill="#e8c9a0" stroke="#b98a5a" stroke-width="2.5"/>
+</svg>

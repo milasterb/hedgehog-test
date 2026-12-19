@@ -1,0 +1,309 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" role="img" aria-labelledby="title desc">
+  <title id="title">Hedgehog soldering an Arduino board</title>
+  <desc id="desc">A cheerful hedgehog wearing safety glasses solders a resistor onto a teal Arduino board, with a solder spool, a tiny spark, and a curling wisp of smoke.</desc>
+
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff9ed"/>
+      <stop offset="1" stop-color="#e4f3f1"/>
+    </linearGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eac496"/>
+      <stop offset="1" stop-color="#cf9666"/>
+    </linearGradient>
+    <linearGradient id="spines" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9a6441"/>
+      <stop offset="0.55" stop-color="#71432f"/>
+      <stop offset="1" stop-color="#4e3028"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#ffe4ba"/>
+      <stop offset="1" stop-color="#eebd8d"/>
+    </linearGradient>
+    <linearGradient id="board" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#20aaa5"/>
+      <stop offset="1" stop-color="#087d82"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8fbfc"/>
+      <stop offset="0.45" stop-color="#b9c5ca"/>
+      <stop offset="1" stop-color="#7c8b92"/>
+    </linearGradient>
+    <radialGradient id="ledGlow">
+      <stop offset="0" stop-color="#fff7a8" stop-opacity="0.95"/>
+      <stop offset="0.4" stop-color="#ffd84d" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ffd84d" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#392a26" flood-opacity="0.2"/>
+    </filter>
+    <filter id="smallShadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#263437" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  
+  <rect width="1000" height="700" fill="url(#background)"/>
+  <circle cx="846" cy="122" r="72" fill="#ffffff" opacity="0.34"/>
+  <circle cx="908" cy="214" r="25" fill="#b9ddd7" opacity="0.35"/>
+  <circle cx="80" cy="112" r="40" fill="#ffffff" opacity="0.4"/>
+  <path d="M720 105h116M778 47v116" stroke="#d4e8e3" stroke-width="3" opacity="0.45"/>
+  <path d="M65 232h92M111 186v92" stroke="#ecdcc7" stroke-width="3" opacity="0.55"/>
+
+  
+  <rect y="400" width="1000" height="300" fill="url(#table)"/>
+  <rect y="400" width="1000" height="8" fill="#f5d9b4"/>
+  <g fill="none" stroke="#aa734f" stroke-width="3" opacity="0.22" stroke-linecap="round">
+    <path d="M28 463C160 443 224 483 352 458S611 453 716 469 887 445 982 458"/>
+    <path d="M4 641C118 621 218 651 321 633S526 624 636 648 849 620 1000 637"/>
+    <path d="M705 513c52-17 110-15 164 1s91 11 126-2"/>
+    <path d="M44 550c67-16 120-11 168 4"/>
+  </g>
+  <ellipse cx="288" cy="504" rx="163" ry="29" fill="#704d39" opacity="0.16"/>
+  <ellipse cx="704" cy="638" rx="240" ry="25" fill="#704d39" opacity="0.15"/>
+
+  
+  <path d="M405 402C374 382 352 405 374 438C404 483 385 519 332 532C257 550 213 518 159 552C125 574 119 603 82 617"
+        fill="none" stroke="#39434b" stroke-width="8" stroke-linecap="round"/>
+  <path d="M405 402C374 382 352 405 374 438" fill="none" stroke="#65717a" stroke-width="3" stroke-linecap="round"/>
+
+  
+  <g filter="url(#softShadow)">
+    <path d="M383 474
+             C348 510 271 523 208 493
+             L174 507L177 474L137 482L153 447L112 445L139 414
+             L99 399L135 376L104 346L145 340L124 302L164 310
+             L157 267L194 287L202 243L231 273L255 229L271 270
+             L309 237L311 278
+             C351 274 388 300 404 337
+             C423 381 416 435 383 474Z"
+          fill="url(#spines)" stroke="#402a25" stroke-width="6" stroke-linejoin="round"/>
+
+    
+    <g fill="none" stroke="#bd8152" stroke-width="10" stroke-linecap="round" opacity="0.72">
+      <path d="M164 350l52 25"/>
+      <path d="M151 400l60 4"/>
+      <path d="M184 447l50-18"/>
+      <path d="M204 294l37 42"/>
+      <path d="M250 278l10 43"/>
+      <path d="M210 382l49-19"/>
+      <path d="M240 447l39-40"/>
+      <path d="M153 325l38 17"/>
+    </g>
+    <g fill="none" stroke="#513126" stroke-width="4" stroke-linecap="round" opacity="0.65">
+      <path d="M184 367l33 11"/>
+      <path d="M191 419l37-4"/>
+      <path d="M228 316l18 27"/>
+      <path d="M273 389l24-29"/>
+    </g>
+
+    
+    <ellipse cx="281" cy="282" rx="34" ry="39" fill="#70432f" stroke="#402a25" stroke-width="5"/>
+    <ellipse cx="283" cy="284" rx="20" ry="24" fill="#d99578"/>
+
+    
+    <path d="M279 258
+             C320 241 366 262 387 298
+             C400 321 401 345 416 358
+             C428 369 448 369 453 385
+             C458 401 439 412 421 409
+             C403 437 380 463 347 473
+             C312 484 276 465 261 434
+             C242 397 244 348 250 310
+             C254 285 263 267 279 258Z"
+          fill="url(#face)" stroke="#402a25" stroke-width="5"/>
+    <path d="M271 391C277 438 305 464 347 473C314 484 276 465 261 434C255 421 251 406 249 391Z"
+          fill="#ffe8c4" opacity="0.7"/>
+
+    
+    <path d="M251 319C267 304 289 297 316 298" fill="none" stroke="#46545b" stroke-width="10" stroke-linecap="round"/>
+    <rect x="309" y="289" width="88" height="68" rx="29"
+          transform="rotate(8 353 323)" fill="#dff8ff" fill-opacity="0.6"
+          stroke="#46545b" stroke-width="6"/>
+    <path d="M327 303l25-5" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.85"/>
+
+    
+    <ellipse cx="354" cy="325" rx="10" ry="13" fill="#302826"/>
+    <circle cx="358" cy="320" r="3.5" fill="#ffffff"/>
+    <ellipse cx="449" cy="383" rx="15" ry="12" fill="#332827"/>
+    <ellipse cx="454" cy="379" rx="4" ry="3" fill="#ffffff" opacity="0.7"/>
+    <ellipse cx="390" cy="380" rx="17" ry="10" fill="#e99885" opacity="0.42"/>
+    <path d="M421 399C414 413 402 417 391 407" fill="none" stroke="#573832" stroke-width="4" stroke-linecap="round"/>
+    <path d="M393 407l-8-2" stroke="#573832" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  
+  <g id="arduino-board" filter="url(#smallShadow)">
+    <rect x="480" y="438" width="450" height="200" rx="20" fill="#075e65"/>
+    <rect x="480" y="428" width="450" height="200" rx="20"
+          fill="url(#board)" stroke="#075e65" stroke-width="5"/>
+
+    
+    <g fill="#e7dcc0" stroke="#075e65" stroke-width="4">
+      <circle cx="503" cy="451" r="10"/>
+      <circle cx="907" cy="451" r="10"/>
+      <circle cx="503" cy="605" r="10"/>
+      <circle cx="907" cy="605" r="10"/>
+    </g>
+
+    
+    <rect x="456" y="462" width="83" height="65" rx="7" fill="url(#metal)" stroke="#59666b" stroke-width="4"/>
+    <rect x="456" y="474" width="19" height="41" rx="3" fill="#394348"/>
+    <path d="M485 469v50M501 469v50M517 469v50" stroke="#e8edef" stroke-width="3" opacity="0.65"/>
+    <rect x="483" y="482" width="43" height="24" rx="3" fill="#66747a"/>
+
+    
+    <rect x="461" y="550" width="75" height="59" rx="9" fill="#2e3538" stroke="#172023" stroke-width="4"/>
+    <rect x="461" y="562" width="18" height="35" rx="5" fill="#111719"/>
+    <circle cx="496" cy="579" r="15" fill="#171d1f" stroke="#596367" stroke-width="4"/>
+    <circle cx="496" cy="579" r="5" fill="#b4a274"/>
+
+    
+    <rect x="565" y="443" width="263" height="27" rx="4" fill="#263238"/>
+    <g fill="#d7b86a">
+      <rect x="574" y="448" width="12" height="17" rx="2"/>
+      <rect x="598" y="448" width="12" height="17" rx="2"/>
+      <rect x="622" y="448" width="12" height="17" rx="2"/>
+      <rect x="646" y="448" width="12" height="17" rx="2"/>
+      <rect x="670" y="448" width="12" height="17" rx="2"/>
+      <rect x="694" y="448" width="12" height="17" rx="2"/>
+      <rect x="718" y="448" width="12" height="17" rx="2"/>
+      <rect x="742" y="448" width="12" height="17" rx="2"/>
+      <rect x="766" y="448" width="12" height="17" rx="2"/>
+      <rect x="790" y="448" width="12" height="17" rx="2"/>
+      <rect x="814" y="448" width="9" height="17" rx="2"/>
+    </g>
+
+    
+    <g fill="#c6ced0">
+      <rect x="674" y="497" width="12" height="7"/>
+      <rect x="674" y="511" width="12" height="7"/>
+      <rect x="674" y="525" width="12" height="7"/>
+      <rect x="674" y="539" width="12" height="7"/>
+      <rect x="808" y="497" width="12" height="7"/>
+      <rect x="808" y="511" width="12" height="7"/>
+      <rect x="808" y="525" width="12" height="7"/>
+      <rect x="808" y="539" width="12" height="7"/>
+    </g>
+    <rect x="684" y="489" width="126" height="65" rx="6" fill="#263034" stroke="#142023" stroke-width="3"/>
+    <circle cx="698" cy="503" r="4" fill="#69777a"/>
+    <text x="747" y="518" text-anchor="middle" fill="#b9c4c5" font-family="Arial, sans-serif" font-size="12" letter-spacing="1">ATMEGA</text>
+    <text x="747" y="536" text-anchor="middle" fill="#899699" font-family="Arial, sans-serif" font-size="9">328P</text>
+
+    
+    <rect x="573" y="481" width="39" height="28" rx="5" fill="url(#metal)" stroke="#68767a" stroke-width="3"/>
+    <rect x="583" y="487" width="19" height="14" rx="3" fill="#e9eeee"/>
+
+    
+    <path d="M565 536L576 529H585M643 529H658V548" fill="none" stroke="#d7dee0" stroke-width="4" stroke-linecap="round"/>
+    <rect x="585" y="518" width="58" height="22" rx="10" fill="#ead7aa" stroke="#856f4d" stroke-width="2"/>
+    <path d="M599 520v18M608 520v18M627 520v18" stroke-width="5"/>
+    <path d="M599 520v18" stroke="#8b4a32" stroke-width="5"/>
+    <path d="M608 520v18" stroke="#333333" stroke-width="5"/>
+    <path d="M627 520v18" stroke="#d24b3f" stroke-width="5"/>
+    <circle cx="565" cy="536" r="8" fill="#d7b86a"/>
+    <circle cx="658" cy="548" r="7" fill="#d7b86a"/>
+
+    
+    <g stroke="#174c52" stroke-width="3">
+      <ellipse cx="858" cy="491" rx="20" ry="8" fill="#80d2ce"/>
+      <path d="M838 491v39c0 11 40 11 40 0v-39" fill="#155e66"/>
+      <ellipse cx="858" cy="530" rx="20" ry="8" fill="#124e55"/>
+      <path d="M866 495v30" stroke="#d4efea" stroke-width="5"/>
+      <path d="M849 538v12M866 538v12" stroke="#d6dddc" stroke-width="3"/>
+    </g>
+
+    
+    <circle cx="851" cy="570" r="40" fill="url(#ledGlow)"/>
+    <path d="M843 582v16M859 582v16" stroke="#d6dddc" stroke-width="3"/>
+    <path d="M838 570v-9c0-20 26-20 26 0v9Z" fill="#ffd84d" stroke="#a67c24" stroke-width="3"/>
+    <ellipse cx="851" cy="570" rx="13" ry="5" fill="#e5a930"/>
+    <path d="M845 552c4-5 9-5 12-2" fill="none" stroke="#fff9c9" stroke-width="4" stroke-linecap="round"/>
+
+    
+    <rect x="681" y="568" width="67" height="20" rx="9" fill="url(#metal)" stroke="#6f7e82" stroke-width="2"/>
+    <path d="M673 578h8M748 578h12" stroke="#d7dee0" stroke-width="3"/>
+    <rect x="770" y="564" width="36" height="17" rx="3" fill="#303b3e"/>
+    <path d="M764 572h6M806 572h9" stroke="#d7dee0" stroke-width="3"/>
+
+    
+    <rect x="559" y="589" width="107" height="22" rx="4" fill="#263238"/>
+    <g fill="#d7b86a">
+      <rect x="568" y="593" width="12" height="14" rx="2"/>
+      <rect x="590" y="593" width="12" height="14" rx="2"/>
+      <rect x="612" y="593" width="12" height="14" rx="2"/>
+      <rect x="634" y="593" width="12" height="14" rx="2"/>
+    </g>
+    <text x="818" y="605" text-anchor="end" fill="#e8fffb" font-family="Arial, sans-serif"
+          font-size="23" font-weight="700" letter-spacing="3">ARDUINO</text>
+    <path d="M829 591c9-13 18-13 27 0c9 13 18 13 27 0c-9-13-18-13-27 0c-9 13-18 13-27 0Z"
+          fill="none" stroke="#e8fffb" stroke-width="3"/>
+  </g>
+
+  
+  <g filter="url(#smallShadow)">
+    <ellipse cx="299" cy="616" rx="66" ry="13" fill="#744d38" opacity="0.2"/>
+    <path d="M249 554v49c0 24 100 24 100 0v-49Z" fill="#dce5e8" stroke="#53646b" stroke-width="4"/>
+    <ellipse cx="299" cy="603" rx="50" ry="17" fill="#bac8cd" stroke="#53646b" stroke-width="4"/>
+    <ellipse cx="299" cy="554" rx="50" ry="17" fill="#f4f7f8" stroke="#53646b" stroke-width="4"/>
+    <ellipse cx="299" cy="554" rx="22" ry="8" fill="#73858c"/>
+    <path d="M254 567c25 13 66 13 90 0M252 578c28 13 70 13 94 0M252 590c28 13 70 13 94 0"
+          fill="none" stroke="#8fa0a6" stroke-width="3"/>
+    <rect x="267" y="570" width="64" height="25" rx="5" fill="#4f8f91"/>
+    <text x="299" y="587" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif"
+          font-size="11" font-weight="700" letter-spacing="1">SOLDER</text>
+  </g>
+
+  
+  <path d="M323 550C375 531 421 579 465 546C482 533 477 514 488 507"
+        fill="none" stroke="#7b898e" stroke-width="4" stroke-linecap="round"/>
+  <path d="M323 548C375 529 421 577 465 544" fill="none" stroke="#eef3f4" stroke-width="1.5" opacity="0.9"/>
+  <path d="M488 507C518 498 544 516 565 536" fill="none" stroke="#aab6ba" stroke-width="3" stroke-linecap="round"/>
+
+  
+  <g transform="translate(405 402) rotate(40)" filter="url(#smallShadow)">
+    <rect x="-9" y="-12" width="20" height="24" rx="6" fill="#252f38"/>
+    <rect x="0" y="-15" width="106" height="30" rx="14" fill="#354b60" stroke="#25333f" stroke-width="4"/>
+    <path d="M22-12v24M37-12v24M52-12v24" stroke="#ef9a52" stroke-width="7"/>
+    <rect x="82" y="-13" width="20" height="26" rx="5" fill="#ef9a52"/>
+    <rect x="103" y="-7" width="22" height="14" rx="3" fill="#3e474c"/>
+    <rect x="122" y="-4" width="58" height="8" rx="3" fill="url(#metal)" stroke="#68767b" stroke-width="1.5"/>
+    <path d="M179-4L209 0L179 4Z" fill="#8e7c68" stroke="#554c43" stroke-width="1.5"/>
+    <path d="M194-1.5L209 0L194 1.5Z" fill="#e8d7b5"/>
+  </g>
+
+  
+  <g stroke="#402a25" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M350 409C381 402 405 415 434 430" fill="none" stroke-width="39"/>
+    <path d="M350 409C381 402 405 415 434 430" fill="none" stroke="#efc395" stroke-width="30"/>
+    <ellipse cx="440" cy="432" rx="25" ry="18" transform="rotate(38 440 432)"
+             fill="#f6d2a5" stroke-width="4"/>
+    <path d="M433 421l13 18M442 419l12 15" fill="none" stroke="#bd8c67" stroke-width="3"/>
+
+    <path d="M339 443C383 457 421 501 477 507" fill="none" stroke-width="39"/>
+    <path d="M339 443C383 457 421 501 477 507" fill="none" stroke="#efc395" stroke-width="30"/>
+    <ellipse cx="487" cy="507" rx="24" ry="18" transform="rotate(12 487 507)"
+             fill="#f6d2a5" stroke-width="4"/>
+    <path d="M482 497l3 18M491 498l2 15" fill="none" stroke="#bd8c67" stroke-width="3"/>
+  </g>
+
+  
+  <circle cx="565" cy="536" r="15" fill="#ffd166" opacity="0.25"/>
+  <circle cx="565" cy="536" r="6" fill="#f2f5f4" stroke="#89979a" stroke-width="2"/>
+  <g stroke="#ffd166" stroke-width="4" stroke-linecap="round">
+    <path d="M552 523l-7-8"/>
+    <path d="M566 519v-11"/>
+    <path d="M578 524l8-8"/>
+  </g>
+  <g fill="none" stroke="#b4c3c3" stroke-width="4" stroke-linecap="round" opacity="0.72">
+    <path d="M566 520C548 502 578 491 564 473C551 456 575 445 568 425"/>
+    <path d="M579 514C591 499 575 489 583 476" stroke-width="3" opacity="0.65"/>
+  </g>
+
+  
+  <g fill="none" stroke="#7f8c8e" stroke-width="3" stroke-linecap="round" opacity="0.75">
+    <path d="M690 655l31 7l18-4"/>
+    <path d="M761 649l22 8"/>
+    <path d="M196 635l25-8l14 4"/>
+  </g>
+</svg>

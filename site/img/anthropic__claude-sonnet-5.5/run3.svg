@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6eef2"/>
+      <stop offset="1" stop-color="#cdd9e0"/>
+    </linearGradient>
+    <linearGradient id="bench" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c8955f"/>
+      <stop offset="1" stop-color="#a87445"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#fff2a0" stop-opacity="1"/>
+      <stop offset="0.4" stop-color="#ff9a2e" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#ff5a1e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6b0" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#fff6b0" stop-opacity="0.05"/>
+    </linearGradient>
+    <pattern id="pins" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect x="3.5" y="3" width="5" height="6" fill="#e5c24a"/>
+    </pattern>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#4a9a74" stroke-width="1"/>
+    </pattern>
+    <path id="spA" d="M-11,0 L0,-48 L11,0Z"/>
+    <path id="spB" d="M-10,0 L0,-36 L10,0Z"/>
+  </defs>
+
+  <!-- Wall -->
+  <rect width="800" height="410" fill="url(#wall)"/>
+  <!-- Wall sign -->
+  <rect x="40" y="40" width="270" height="70" rx="6" fill="#263238"/>
+  <text x="58" y="70" font-family="monospace" font-size="16" fill="#7fe0a0">void loop() {</text>
+  <text x="78" y="95" font-family="monospace" font-size="16" fill="#f5c15a">solder();  }</text>
+  <!-- Pegboard tools -->
+  <g opacity="0.9">
+    <rect x="360" y="40" width="10" height="70" rx="3" fill="#888"/>
+    <rect x="356" y="100" width="18" height="30" rx="4" fill="#e4572e"/>
+    <path d="M410 40 L430 40 L425 110 L415 110Z" fill="#777"/>
+    <rect x="412" y="105" width="16" height="35" rx="4" fill="#2b7bb9"/>
+  </g>
+
+  <!-- Bench -->
+  <rect y="400" width="800" height="200" fill="url(#bench)"/>
+  <rect y="400" width="800" height="8" fill="#8d5f36"/>
+  <path d="M0 470 Q400 480 800 470" stroke="#9a6a3d" stroke-width="2" fill="none" opacity="0.5"/>
+  <path d="M0 550 Q400 560 800 550" stroke="#9a6a3d" stroke-width="2" fill="none" opacity="0.5"/>
+
+  <!-- Lamp -->
+  <polygon points="545,150 625,150 740,560 380,560" fill="url(#light)"/>
+  <g stroke="#444" stroke-width="6" fill="none" stroke-linecap="round">
+    <path d="M735 400 L690 250 L600 135"/>
+  </g>
+  <ellipse cx="735" cy="402" rx="32" ry="8" fill="#333"/>
+  <path d="M540 150 Q585 100 635 140 L625 152 L548 152Z" fill="#f2b632" stroke="#444" stroke-width="3"/>
+  <ellipse cx="585" cy="152" rx="38" ry="5" fill="#fff6b0"/>
+
+  <!-- Cutting mat -->
+  <rect x="325" y="425" width="440" height="160" rx="8" fill="#2f7a55"/>
+  <rect x="325" y="425" width="440" height="160" rx="8" fill="url(#grid)"/>
+
+  <!-- Solder spool -->
+  <g>
+    <ellipse cx="610" cy="415" rx="30" ry="10" fill="#555"/>
+    <rect x="580" y="385" width="60" height="30" fill="#8a8f94"/>
+    <ellipse cx="610" cy="385" rx="30" ry="10" fill="#b8bdc2"/>
+    <ellipse cx="610" cy="385" rx="9" ry="3" fill="#555"/>
+    <path d="M582 395 H638 M582 405 H638" stroke="#c9ced2" stroke-width="2"/>
+  </g>
+
+  <!-- ARDUINO BOARD -->
+  <rect x="372" y="447" width="342" height="114" rx="8" fill="#052f33" opacity="0.4"/>
+  <rect x="370" y="443" width="340" height="112" rx="8" fill="#0a8b94" stroke="#066a71" stroke-width="3"/>
+  <!-- USB -->
+  <rect x="350" y="458" width="55" height="46" rx="3" fill="#b8bdc2" stroke="#7a8086" stroke-width="2"/>
+  <rect x="358" y="466" width="40" height="30" fill="#8d949a"/>
+  <!-- Power jack -->
+  <rect x="352" y="514" width="48" height="34" rx="3" fill="#1d1d1d"/>
+  <circle cx="368" cy="531" r="7" fill="#444"/>
+  <!-- Headers -->
+  <rect x="440" y="447" width="240" height="12" fill="#1b1b1b"/>
+  <rect x="440" y="447" width="240" height="12" fill="url(#pins)"/>
+  <rect x="450" y="541" width="200" height="12" fill="#1b1b1b"/>
+  <rect x="450" y="541" width="200" height="12" fill="url(#pins)"/>
+  <!-- Reset button -->
+  <rect x="408" y="462" width="26" height="26" rx="3" fill="#c9ced2" stroke="#888"/>
+  <circle cx="421" cy="475" r="8" fill="#d23a2e"/>
+  <!-- Chip -->
+  <rect x="545" y="488" width="110" height="26" rx="2" fill="#1f1f24"/>
+  <line x1="550" y1="486" x2="650" y2="486" stroke="#c0c0c0" stroke-width="3" stroke-dasharray="3 4"/>
+  <line x1="550" y1="516" x2="650" y2="516" stroke="#c0c0c0" stroke-width="3" stroke-dasharray="3 4"/>
+  <circle cx="553" cy="494" r="2" fill="#777"/>
+  <text x="575" y="505" font-family="monospace" font-size="9" fill="#999">ATmega328</text>
+  <!-- Caps and LEDs -->
+  <circle cx="680" cy="495" r="9" fill="#2b2b2b"/><rect x="672" y="490" width="6" height="10" fill="#bbb"/>
+  <circle cx="680" cy="520" r="9" fill="#2b2b2b"/><rect x="672" y="515" width="6" height="10" fill="#bbb"/>
+  <rect x="500" y="520" width="10" height="6" fill="#4cd964"/>
+  <rect x="518" y="520" width="10" height="6" fill="#f5c15a"/>
+  <!-- Board text -->
+  <text x="545" y="535" font-family="Arial, sans-serif" font-weight="bold" font-size="11" fill="#fff">ARDUINO UNO</text>
+  <!-- Resistor being soldered -->
+  <circle cx="440" cy="498" r="6" fill="#e5c24a"/>
+  <circle cx="500" cy="498" r="6" fill="#e5c24a"/>
+  <path d="M440 498 H460 M485 498 H500" stroke="#ccc" stroke-width="2"/>
+  <rect x="456" y="491" width="34" height="14" rx="6" fill="#e8d2a0"/>
+  <rect x="464" y="491" width="3" height="14" fill="#b5532a"/>
+  <rect x="471" y="491" width="3" height="14" fill="#222"/>
+  <rect x="478" y="491" width="3" height="14" fill="#e4a21e"/>
+  <ellipse cx="440" cy="498" rx="5" ry="4" fill="#d6dade"/>
+
+  <!-- Solder wire -->
+  <path d="M590 398 Q540 380 520 440 Q505 470 500 492" fill="none" stroke="#d6dade" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Hedgehog shadow -->
+  <ellipse cx="205" cy="428" rx="140" ry="14" fill="#000" opacity="0.2"/>
+
+  <!-- Spines layer 1 -->
+  <g fill="#3b261a">
+    <use href="#spA" transform="translate(190,340) rotate(-130) translate(0,-78)"/>
+    <use href="#spA" transform="translate(190,340) rotate(-118) translate(0,-78)"/>
+    <use href="#spA" transform="translate(190,340) rotate(-106) translate(0,-78)"/>
+    <use href="#spA" transform="translate(190,340) rotate(-94) translate(0,-78)"/>
+    <use href="#spA" transform="translate(190,340) rotate(-82) translate(0,-78)"/>
+    <use href="#spA" transform="translate(190,340) rotate(-70) translate(0,-78)"/>
+    <use href="#spA" transform="translate(190,340) rotate(-58) translate(0,-78)"/>
+    <use href="#spA" transform="translate(190,340) rotate(-46) translate(0,-78)"/>
+    <use href="#spA" transform="translate(190,340) rotate(-34) translate(0,-78)"/>
+    <use href="#spA" transform="translate(190,340) rotate(-22) translate(0,-78)"/>
+    <use href="#spA" transform="translate(190,340) rotate(-10) translate(0,-78)"/>
+    <use href="#spA" transform="translate(190,340) rotate(2) translate(0,-78)"/>
+    <use href="#spA" transform="translate(190,340) rotate(14) translate(0,-78)"/>
+    <use href="#spA" transform="translate(190,340) rotate(26) translate(0,-78)"/>
+    <use href="#spA" transform="translate(190,340) rotate(38) translate(0,-78)"/>
+    <use href="#spA" transform="translate(190,340) rotate(50) translate(0,-78)"/>
+    <use href="#spA" transform="translate(190,340) rotate(62) translate(0,-78)"/>
+    <use href="#spA" transform="translate(190,340) rotate(74) translate(0,-78)"/>
+  </g>
+  <!-- Body -->
+  <ellipse cx="190" cy="340" rx="102" ry="80" fill="#5a3d2b"/>
+  <!-- Spines layer 2 -->
+  <g fill="#7a5640">
+    <use href="#spB" transform="translate(190,340) rotate(-124) translate(0,-72)"/>
+    <use href="#spB" transform="translate(190,340) rotate(-112) translate(0,-72)"/>
+    <use href="#spB" transform="translate(190,340) rotate(-100) translate(0,-72)"/>
+    <use href="#spB" transform="translate(190,340) rotate(-88) translate(0,-72)"/>
+    <use href="#spB" transform="translate(190,340) rotate(-76) translate(0,-72)"/>
+    <use href="#spB" transform="translate(190,340) rotate(-64) translate(0,-72)"/>
+    <use href="#spB" transform="translate(190,340) rotate(-52) translate(0,-72)"/>
+    <use href="#spB" transform="translate(190,340) rotate(-40) translate(0,-72)"/>
+    <use href="#spB" transform="translate(190,340) rotate(-28) translate(0,-72)"/>
+    <use href="#spB" transform="translate(190,340) rotate(-16) translate(0,-72)"/>
+    <use href="#spB" transform="translate(190,340) rotate(-4) translate(0,-72)"/>
+    <use href="#spB" transform="translate(190,340) rotate(8) translate(0,-72)"/>
+    <use href="#spB" transform="translate(190,340) rotate(20) translate(0,-72)"/>
+    <use href="#spB" transform="translate(190,340) rotate(32) translate(0,-72)"/>
+    <use href="#spB" transform="translate(190,340) rotate(44) translate(0,-72)"/>
+    <use href="#spB" transform="translate(190,340) rotate(56) translate(0,-72)"/>
+    <use href="#spB" transform="translate(190,340) rotate(68) translate(0,-72)"/>
+  </g>
+
+  <!-- Feet -->
+  <ellipse cx="195" cy="420" rx="22" ry="9" fill="#e8c9a0"/>
+  <ellipse cx="275" cy="420" rx="22" ry="9" fill="#e8c9a0"/>
+
+  <!-- Face / belly -->
+  <path d="M215 345 Q235 300 285 318 Q330 335 358 375 Q362 385 350 392 Q300 425 240 410 Q205 395 215 345Z" fill="#edd2a8"/>
+  <!-- Ear -->
+  <circle cx="252" cy="322" r="14" fill="#c99a72"/>
+  <circle cx="252" cy="322" r="8" fill="#e8b79a"/>
+  <!-- Nose -->
+  <circle cx="357" cy="379" r="9" fill="#2a1a14"/>
+  <circle cx="354" cy="376" r="2.5" fill="#fff" opacity="0.6"/>
+  <!-- Mouth -->
+  <path d="M338 394 Q322 402 308 392" stroke="#7a5640" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- Cheek -->
+  <circle cx="300" cy="380" r="9" fill="#f0a590" opacity="0.6"/>
+
+  <!-- Goggles strap -->
+  <path d="M284 345 Q262 335 240 330" stroke="#333" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- Eye -->
+  <circle cx="308" cy="352" r="6" fill="#111"/>
+  <circle cx="310" cy="350" r="2" fill="#fff"/>
+  <!-- Goggles lens -->
+  <circle cx="308" cy="352" r="19" fill="#bfeaff" fill-opacity="0.4" stroke="#333" stroke-width="4"/>
+  <path d="M296 342 Q302 336 310 337" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Cord -->
+  <path d="M328 414 Q290 470 220 480 Q150 490 110 600" stroke="#2a2a2a" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+  <!-- Arm -->
+  <path d="M278 405 L335 416" stroke="#edd2a8" stroke-width="17" stroke-linecap="round"/>
+
+  <!-- Soldering iron -->
+  <line x1="326" y1="410" x2="410" y2="456" stroke="#e4572e" stroke-width="17" stroke-linecap="round"/>
+  <line x1="326" y1="410" x2="410" y2="456" stroke="#ff8a5c" stroke-width="4" stroke-linecap="round" opacity="0.6" transform="translate(0,-4)"/>
+  <rect x="402" y="446" width="10" height="20" fill="#9aa0a6" transform="rotate(-61 407 456)"/>
+  <line x1="410" y1="456" x2="494" y2="493" stroke="#8e949a" stroke-width="7" stroke-linecap="round"/>
+  <line x1="470" y1="482" x2="498" y2="495" stroke="#e8672e" stroke-width="6" stroke-linecap="round"/>
+  <!-- Hand -->
+  <circle cx="338" cy="418" r="11" fill="#edd2a8"/>
+  <path d="M332 413 Q340 408 347 414 M333 421 Q341 417 348 422" stroke="#c99a72" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Heat glow & solder blob -->
+  <circle cx="499" cy="497" r="20" fill="url(#glow)"/>
+  <circle cx="500" cy="497" r="4" fill="#fff6c0"/>
+
+  <!-- Smoke -->
+  <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.7">
+    <path d="M500 480 Q485 460 505 445 Q525 430 505 410 Q492 395 505 380"/>
+    <path d="M512 484 Q528 465 515 450 Q502 435 520 420"  opacity="0.6"/>
+  </g>
+  <!-- Sparks -->
+  <g stroke="#ffd34d" stroke-width="2.5" stroke-linecap="round">
+    <line x1="520" y1="490" x2="530" y2="484"/>
+    <line x1="518" y1="502" x2="530" y2="506"/>
+    <line x1="480" y1="505" x2="474" y2="514"/>
+  </g>
+</svg>

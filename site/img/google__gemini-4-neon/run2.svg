@@ -1,0 +1,717 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <!-- Wall & Desk Gradients -->
+    <linearGradient id="wall-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6F0E4"/>
+      <stop offset="100%" stop-color="#E3D7C3"/>
+    </linearGradient>
+    <linearGradient id="desk-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#BA8250"/>
+      <stop offset="45%" stop-color="#9E673A"/>
+      <stop offset="100%" stop-color="#7A4C28"/>
+    </linearGradient>
+    <linearGradient id="mat-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#315267"/>
+      <stop offset="100%" stop-color="#20394A"/>
+    </linearGradient>
+
+    <!-- Warm Lamp & Soldering Glow -->
+    <radialGradient id="lamp-glow" cx="88%" cy="8%" r="65%">
+      <stop offset="0%" stop-color="#FFF5D6" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#FFE4A3" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FFE4A3" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="solder-ambient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF7B8" stop-opacity="0.95"/>
+      <stop offset="30%" stop-color="#FF9E2C" stop-opacity="0.55"/>
+      <stop offset="70%" stop-color="#FF6B1A" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#FF6B1A" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Arduino Board Gradients -->
+    <linearGradient id="pcb-top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00A1A8"/>
+      <stop offset="60%" stop-color="#00858B"/>
+      <stop offset="100%" stop-color="#006D73"/>
+    </linearGradient>
+    <linearGradient id="metal-silver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EEF3F6"/>
+      <stop offset="45%" stop-color="#C4D0D8"/>
+      <stop offset="100%" stop-color="#8A99A4"/>
+    </linearGradient>
+    <linearGradient id="chip-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#383E46"/>
+      <stop offset="100%" stop-color="#1E2227"/>
+    </linearGradient>
+
+    <!-- Hedgehog Gradients -->
+    <radialGradient id="fur-grad" cx="58%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#FAF0E2"/>
+      <stop offset="65%" stop-color="#EED4B7"/>
+      <stop offset="100%" stop-color="#D7B28C"/>
+    </radialGradient>
+    <linearGradient id="quill-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#513525"/>
+      <stop offset="100%" stop-color="#331E14"/>
+    </linearGradient>
+    <linearGradient id="quill-mid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7E553B"/>
+      <stop offset="100%" stop-color="#583825"/>
+    </linearGradient>
+    <linearGradient id="paw-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2BDB4"/>
+      <stop offset="100%" stop-color="#D9968B"/>
+    </linearGradient>
+    <linearGradient id="goggle-lens" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D4FAFF" stop-opacity="0.52"/>
+      <stop offset="50%" stop-color="#7CDDF2" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#C8F7FF" stop-opacity="0.45"/>
+    </linearGradient>
+
+    <!-- Soldering Iron Gradients -->
+    <linearGradient id="iron-handle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F59442"/>
+      <stop offset="55%" stop-color="#DE6D22"/>
+      <stop offset="100%" stop-color="#A84A12"/>
+    </linearGradient>
+    <linearGradient id="iron-grip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#48525C"/>
+      <stop offset="50%" stop-color="#2B323A"/>
+      <stop offset="100%" stop-color="#1B2026"/>
+    </linearGradient>
+    <linearGradient id="iron-tip" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#A7B5BF"/>
+      <stop offset="45%" stop-color="#D97C3A"/>
+      <stop offset="80%" stop-color="#FFAE2B"/>
+      <stop offset="100%" stop-color="#FFF6C4"/>
+    </linearGradient>
+
+    <!-- Smoke Gradient -->
+    <linearGradient id="smoke-fade" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+      <stop offset="45%" stop-color="#EDF4F8" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Pegboard Dot Pattern -->
+    <pattern id="peg-holes" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="2.2" fill="#B5A894"/>
+    </pattern>
+
+    <!-- Filters -->
+    <filter id="glow-hot" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="smoke-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+    <filter id="soft-shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#14232E" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+
+  <!-- ==================== LAYER 1: WORKSHOP BACKGROUND ==================== -->
+  <g id="layer-background">
+    <!-- Wall -->
+    <rect x="0" y="0" width="800" height="338" fill="url(#wall-grad)"/>
+
+    <!-- Cozy Pegboard on Upper Left Wall -->
+    <rect x="28" y="24" width="320" height="200" rx="8" fill="#DBD0BE" stroke="#C5B8A3" stroke-width="3"/>
+    <rect x="38" y="34" width="300" height="180" rx="4" fill="url(#peg-holes)"/>
+    <!-- Subtle Hanging Tools on Pegboard -->
+    <g opacity="0.55">
+      <!-- Hanging Screwdriver -->
+      <rect x="74" y="64" width="12" height="38" rx="4" fill="#C97349"/>
+      <rect x="78" y="102" width="4" height="48" fill="#7D8992"/>
+      <circle cx="80" cy="60" r="3" fill="#8C8070"/>
+      <!-- Hanging Pliers -->
+      <path d="M126 70 L132 95 L138 70" fill="none" stroke="#7D8992" stroke-width="4" stroke-linecap="round"/>
+      <path d="M130 94 Q120 122 124 146 M134 94 Q144 122 140 146" fill="none" stroke="#4D7E8A" stroke-width="5.5" stroke-linecap="round"/>
+      <!-- Hanging Coiled Wire -->
+      <circle cx="195" cy="96" r="20" fill="none" stroke="#C98A42" stroke-width="3"/>
+      <circle cx="198" cy="100" r="18" fill="none" stroke="#D8A054" stroke-width="2.5"/>
+    </g>
+
+    <!-- Wooden Workbench Surface -->
+    <rect x="0" y="335" width="800" height="265" fill="url(#desk-grad)"/>
+    <line x1="0" y1="335" x2="800" y2="335" stroke="#D49E6A" stroke-width="3"/>
+    <!-- Subtle Wood Grain -->
+    <g stroke="#7A4C28" stroke-opacity="0.22" stroke-width="1.5" fill="none">
+      <path d="M0 375 Q220 368 440 378 T800 372"/>
+      <path d="M0 445 Q190 452 410 442 T800 450"/>
+      <path d="M0 535 Q250 526 520 538 T800 530"/>
+      <path d="M0 582 Q280 590 560 578 T800 586"/>
+    </g>
+
+    <!-- Desk Lamp Shade Peeking from Top Right -->
+    <g id="desk-lamp">
+      <path d="M745 -10 L725 32" stroke="#48535D" stroke-width="9" stroke-linecap="round"/>
+      <path d="M685 68 Q715 16 762 28 L792 86 Q735 96 685 68 Z" fill="#3D4C59" stroke="#28343E" stroke-width="2.5"/>
+      <ellipse cx="739" cy="77" rx="52" ry="12" transform="rotate(14 739 77)" fill="#FFF3C4"/>
+      <ellipse cx="736" cy="74" rx="18" ry="8" transform="rotate(14 736 74)" fill="#FFFFFF"/>
+    </g>
+  </g>
+
+  <!-- ==================== LAYER 2: ESD MAT & WORKSHOP PROPS ==================== -->
+  <g id="layer-mat-and-props">
+    <!-- ESD Soldering Mat (Perspective Trapezoid) -->
+    <path d="M148 362 L732 362 Q744 362 747 374 L782 554 Q785 568 770 568 L84 568 Q70 568 74 554 L134 374 Q137 362 148 362 Z"
+          fill="url(#mat-grad)" stroke="#162836" stroke-width="2.5"/>
+    <!-- Inner Mat Border -->
+    <path d="M158 372 L722 372 L768 556 L92 556 Z" fill="none" stroke="#62B2C2" stroke-opacity="0.28" stroke-width="1.5"/>
+    <!-- Subtle Perspective Grid Lines -->
+    <g stroke="#79C7D6" stroke-opacity="0.16" stroke-width="1">
+      <!-- Horizontal -->
+      <line x1="149" y1="398" x2="729" y2="398"/>
+      <line x1="138" y1="430" x2="737" y2="430"/>
+      <line x1="125" y1="466" x2="746" y2="466"/>
+      <line x1="112" y1="506" x2="756" y2="506"/>
+      <line x1="98" y1="542" x2="764" y2="542"/>
+      <!-- Vertical Perspective -->
+      <line x1="210" y1="372" x2="165" y2="556"/>
+      <line x1="275" y1="372" x2="245" y2="556"/>
+      <line x1="340" y1="372" x2="325" y2="556"/>
+      <line x1="405" y1="372" x2="405" y2="556"/>
+      <line x1="470" y1="372" x2="485" y2="556"/>
+      <line x1="535" y1="372" x2="565" y2="556"/>
+      <line x1="600" y1="372" x2="645" y2="556"/>
+      <line x1="665" y1="372" x2="725" y2="556"/>
+    </g>
+
+    <!-- Soldering Station (Back Left on Desk) -->
+    <g id="soldering-station">
+      <!-- Shadow -->
+      <ellipse cx="78" cy="368" rx="58" ry="12" fill="#4E2F16" opacity="0.4"/>
+      <!-- Main Housing -->
+      <rect x="24" y="276" width="106" height="88" rx="8" fill="#3B5164" stroke="#243544" stroke-width="2.5"/>
+      <path d="M24 284 Q24 276 32 276 L122 276 Q130 276 130 284 L130 296 L24 296 Z" fill="#E6A93C"/>
+      <!-- Front Panel -->
+      <rect x="34" y="304" width="86" height="50" rx="4" fill="#253442"/>
+      <!-- Digital Temperature Readout -->
+      <rect x="42" y="311" width="44" height="20" rx="3" fill="#13191F" stroke="#4D6275" stroke-width="1"/>
+      <text x="64" y="325" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="11.5" fill="#FF4F4F">350°C</text>
+      <!-- Dial & Power Switch -->
+      <circle cx="102" cy="322" r="10" fill="#4C6173" stroke="#1A242E" stroke-width="1.5"/>
+      <line x1="102" y1="322" x2="108" y2="316" stroke="#F4C152" stroke-width="2" stroke-linecap="round"/>
+      <rect x="44" y="338" width="14" height="9" rx="2" fill="#D9453B"/>
+      <circle cx="94" cy="346" r="5" fill="#1B2229" stroke="#5F7385" stroke-width="1.5"/>
+    </g>
+
+    <!-- Solder Wire Spool & Tip Cleaner (Back Right on Desk) -->
+    <g id="right-props">
+      <!-- Brass Tip Cleaner / Sponge Tray -->
+      <ellipse cx="645" cy="346" rx="28" ry="11" fill="#503118" opacity="0.35"/>
+      <path d="M620 330 L670 330 L666 346 Q645 352 624 346 Z" fill="#3B4D5C" stroke="#22303B" stroke-width="2"/>
+      <ellipse cx="645" cy="330" rx="25" ry="8" fill="#53687A" stroke="#22303B" stroke-width="2"/>
+      <ellipse cx="645" cy="330" rx="19" ry="5.5" fill="#E3C154"/>
+      <path d="M632 330 Q638 324 645 329 Q652 323 658 330" fill="none" stroke="#B88E28" stroke-width="2"/>
+
+      <!-- Solder Spool on Stand -->
+      <ellipse cx="722" cy="350" rx="34" ry="11" fill="#4E2F16" opacity="0.35"/>
+      <rect x="698" y="294" width="48" height="48" rx="4" fill="url(#metal-silver)" stroke="#687782" stroke-width="1.5"/>
+      <!-- Wound Solder Wire Texture Lines -->
+      <g stroke="#8E9DA8" stroke-width="1.2">
+        <line x1="699" y1="302" x2="745" y2="302"/>
+        <line x1="699" y1="309" x2="745" y2="309"/>
+        <line x1="699" y1="316" x2="745" y2="316"/>
+        <line x1="699" y1="323" x2="745" y2="323"/>
+        <line x1="699" y1="330" x2="745" y2="330"/>
+        <line x1="699" y1="337" x2="745" y2="337"/>
+      </g>
+      <!-- Blue Spool Flanges -->
+      <ellipse cx="722" cy="342" rx="30" ry="9" fill="#356D8F" stroke="#20455C" stroke-width="2"/>
+      <ellipse cx="722" cy="294" rx="30" ry="9" fill="#4889B0" stroke="#20455C" stroke-width="2"/>
+      <ellipse cx="722" cy="294" rx="10" ry="3.2" fill="#20455C"/>
+    </g>
+
+    <!-- Loose Electronic Components on the Mat -->
+    <!-- Loose Resistor 1 (bottom center-left) -->
+    <g transform="translate(302, 526) rotate(-14)">
+      <line x1="-22" y1="0" x2="22" y2="0" stroke="#C8D4DC" stroke-width="2" stroke-linecap="round"/>
+      <rect x="-11" y="-4.5" width="22" height="9" rx="4" fill="#E6C391" stroke="#8C6B3F" stroke-width="1"/>
+      <rect x="-7" y="-4" width="2.5" height="8" fill="#D93829"/>
+      <rect x="-2" y="-4" width="2.5" height="8" fill="#7B3FB8"/>
+      <rect x="3" y="-4" width="2.5" height="8" fill="#E87D23"/>
+      <rect x="7.5" y="-4" width="1.8" height="8" fill="#D4AF37"/>
+    </g>
+    <!-- Loose Resistor 2 (bottom center-right) -->
+    <g transform="translate(525, 544) rotate(8)">
+      <line x1="-20" y1="0" x2="20" y2="0" stroke="#C8D4DC" stroke-width="2" stroke-linecap="round"/>
+      <rect x="-10" y="-4" width="20" height="8" rx="3.5" fill="#7BB8E6" stroke="#3B6D94" stroke-width="1"/>
+      <rect x="-6" y="-3.5" width="2.2" height="7" fill="#8C4B24"/>
+      <rect x="-1.5" y="-3.5" width="2.2" height="7" fill="#222"/>
+      <rect x="3" y="-3.5" width="2.2" height="7" fill="#D93829"/>
+    </g>
+    <!-- Loose Yellow LED (bottom right) -->
+    <g transform="translate(696, 514) rotate(28)">
+      <line x1="-16" y1="-2.5" x2="-4" y2="-2.5" stroke="#CFD9E0" stroke-width="1.8"/>
+      <line x1="-19" y1="2.5" x2="-4" y2="2.5" stroke="#CFD9E0" stroke-width="1.8"/>
+      <path d="M-4 -6 L6 -6 A6 6 0 0 1 6 6 L-4 6 Z" fill="#FFD147" stroke="#BA8814" stroke-width="1.2"/>
+      <rect x="-5" y="-7" width="3" height="14" rx="1" fill="#EBB424"/>
+      <ellipse cx="4" cy="-2" rx="3.5" ry="1.4" fill="#FFF7C2" opacity="0.8"/>
+    </g>
+    <!-- Loose Blue Ceramic Capacitor -->
+    <g transform="translate(642, 540) rotate(-18)">
+      <line x1="-3" y1="6" x2="-4" y2="16" stroke="#CFD9E0" stroke-width="1.6"/>
+      <line x1="3" y1="6" x2="5" y2="16" stroke="#CFD9E0" stroke-width="1.6"/>
+      <circle cx="0" cy="0" r="7" fill="#4BA3D9" stroke="#25658C" stroke-width="1.2"/>
+      <ellipse cx="-2" cy="-2" rx="2.5" ry="1.5" fill="#9ED7FA" opacity="0.65"/>
+    </g>
+    <!-- Small Flush Cutters on Right Mat Edge -->
+    <g transform="translate(718, 434) rotate(72)">
+      <path d="M-6 -22 L0 -38 L6 -22 L3 -10 L-3 -10 Z" fill="#B5C2CC" stroke="#53616B" stroke-width="1.4"/>
+      <circle cx="0" cy="-16" r="2.2" fill="#4C5861"/>
+      <path d="M-3 -11 Q-16 8 -14 34" fill="none" stroke="#45A89E" stroke-width="6.5" stroke-linecap="round"/>
+      <path d="M3 -11 Q16 8 14 34" fill="none" stroke="#45A89E" stroke-width="6.5" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- ==================== LAYER 3: ARDUINO UNO BOARD ==================== -->
+  <g id="layer-arduino" filter="url(#soft-shadow)">
+    <!-- Board 3D Bottom Thickness Edge -->
+    <path d="M385 516 L665 516 L665 524 L385 524 Z" fill="#004C52"/>
+    <path d="M665 516 L668 494 L676 486 L676 493 L668 501 L665 524 Z" fill="#003E42"/>
+
+    <!-- Main Iconic Arduino Uno PCB Shape (with right-side bevel notches) -->
+    <path d="M408 394 L642 394 L650 409 L662 409 L676 486 L668 494 L665 516 L385 516 Z"
+          fill="url(#pcb-top)" stroke="#00555B" stroke-width="2"/>
+
+    <!-- Subtle Copper PCB Traces -->
+    <g stroke="#00B4BD" stroke-opacity="0.35" stroke-width="1.4" fill="none">
+      <path d="M445 415 L445 445 L495 445 L508 456"/>
+      <path d="M460 415 L460 437 L515 437 L525 456"/>
+      <path d="M540 412 L540 442 L555 456"/>
+      <path d="M565 412 L565 440 L580 456"/>
+      <path d="M520 486 L520 503 L545 503"/>
+      <path d="M560 486 L560 503 L590 503"/>
+    </g>
+
+    <!-- Gold-Ringed Mounting Holes -->
+    <g fill="#20394A" stroke="#E5C158" stroke-width="2.2">
+      <circle cx="422" cy="404" r="4"/>
+      <circle cx="634" cy="404" r="4"/>
+      <circle cx="412" cy="506" r="4"/>
+      <circle cx="648" cy="504" r="4"/>
+    </g>
+
+    <!-- Top Female Pin Headers (Digital PWM) -->
+    <g id="top-headers">
+      <!-- Left Digital Header (10-pin) -->
+      <path d="M454 398 L544 398 L545 410 L452 410 Z" fill="#23282E" stroke="#14171A" stroke-width="1"/>
+      <!-- Right Digital Header (8-pin) -->
+      <path d="M552 398 L624 398 L626 410 L553 410 Z" fill="#23282E" stroke="#14171A" stroke-width="1"/>
+      <!-- Pin Holes -->
+      <g fill="#0D1012">
+        <rect x="458" y="401" width="5" height="5" rx="0.8"/>
+        <rect x="467" y="401" width="5" height="5" rx="0.8"/>
+        <rect x="476" y="401" width="5" height="5" rx="0.8"/>
+        <rect x="485" y="401" width="5" height="5" rx="0.8"/>
+        <rect x="494" y="401" width="5" height="5" rx="0.8"/>
+        <rect x="503" y="401" width="5" height="5" rx="0.8"/>
+        <rect x="512" y="401" width="5" height="5" rx="0.8"/>
+        <rect x="521" y="401" width="5" height="5" rx="0.8"/>
+        <rect x="530" y="401" width="5" height="5" rx="0.8"/>
+        <rect x="538" y="401" width="5" height="5" rx="0.8"/>
+
+        <rect x="557" y="401" width="5" height="5" rx="0.8"/>
+        <rect x="566" y="401" width="5" height="5" rx="0.8"/>
+        <rect x="575" y="401" width="5" height="5" rx="0.8"/>
+        <rect x="584" y="401" width="5" height="5" rx="0.8"/>
+        <rect x="593" y="401" width="5" height="5" rx="0.8"/>
+        <rect x="602" y="401" width="5" height="5" rx="0.8"/>
+        <rect x="611" y="401" width="5" height="5" rx="0.8"/>
+      </g>
+    </g>
+
+    <!-- Bottom Female Pin Headers (Power & Analog In) -->
+    <g id="bottom-headers">
+      <!-- Power Header (8-pin) -->
+      <path d="M472 500 L554 500 L556 512 L470 512 Z" fill="#23282E" stroke="#14171A" stroke-width="1"/>
+      <!-- Analog Header (6-pin) -->
+      <path d="M566 500 L632 500 L634 512 L568 512 Z" fill="#23282E" stroke="#14171A" stroke-width="1"/>
+      <!-- Pin Holes -->
+      <g fill="#0D1012">
+        <rect x="476" y="503" width="5.5" height="5.5" rx="0.8"/>
+        <rect x="486" y="503" width="5.5" height="5.5" rx="0.8"/>
+        <rect x="496" y="503" width="5.5" height="5.5" rx="0.8"/>
+        <rect x="506" y="503" width="5.5" height="5.5" rx="0.8"/>
+        <rect x="516" y="503" width="5.5" height="5.5" rx="0.8"/>
+        <rect x="526" y="503" width="5.5" height="5.5" rx="0.8"/>
+        <rect x="536" y="503" width="5.5" height="5.5" rx="0.8"/>
+        <rect x="546" y="503" width="5.5" height="5.5" rx="0.8"/>
+
+        <rect x="572" y="503" width="5.5" height="5.5" rx="0.8"/>
+        <rect x="582" y="503" width="5.5" height="5.5" rx="0.8"/>
+        <rect x="592" y="503" width="5.5" height="5.5" rx="0.8"/>
+        <rect x="602" y="503" width="5.5" height="5.5" rx="0.8"/>
+        <rect x="612" y="503" width="5.5" height="5.5" rx="0.8"/>
+        <rect x="622" y="503" width="5.5" height="5.5" rx="0.8"/>
+      </g>
+    </g>
+
+    <!-- White Silkscreen Labels & Iconic Arduino Branding -->
+    <g fill="#E9F9FA" font-family="sans-serif" font-weight="bold">
+      <text x="534" y="421" font-size="6.5" letter-spacing="0.6" opacity="0.9">DIGITAL (PWM~)</text>
+      <text x="498" y="497" font-size="6" letter-spacing="0.5" opacity="0.85">POWER</text>
+      <text x="579" y="497" font-size="6" letter-spacing="0.5" opacity="0.85">ANALOG IN</text>
+      <!-- UNO Box -->
+      <rect x="548" y="428" width="38" height="15" rx="2" fill="#E9F9FA"/>
+      <text x="567" y="439" text-anchor="middle" font-size="10" fill="#007E85">UNO</text>
+      <!-- Infinity-style emblem -->
+      <circle cx="523" cy="435" r="5" fill="none" stroke="#E9F9FA" stroke-width="1.8"/>
+      <circle cx="534" cy="435" r="5" fill="none" stroke="#E9F9FA" stroke-width="1.8"/>
+      <line x1="521" y1="435" x2="525" y2="435" stroke="#E9F9FA" stroke-width="1.3"/>
+      <line x1="532" y1="435" x2="536" y2="435" stroke="#E9F9FA" stroke-width="1.3"/>
+      <line x1="534" y1="433" x2="534" y2="437" stroke="#E9F9FA" stroke-width="1.3"/>
+    </g>
+
+    <!-- Silver USB Type-B Port (Upper Left Edge) -->
+    <g id="usb-port">
+      <path d="M377 416 L422 416 L420 448 L374 448 Z" fill="url(#metal-silver)" stroke="#5E6E78" stroke-width="1.5"/>
+      <path d="M374 448 L420 448 L420 456 L374 456 Z" fill="#7D8C96" stroke="#53616A" stroke-width="1.2"/>
+      <line x1="382" y1="422" x2="416" y2="422" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.5"/>
+    </g>
+
+    <!-- Black DC Barrel Power Jack (Lower Left Edge) -->
+    <g id="dc-jack">
+      <path d="M368 474 L412 474 L410 499 L365 499 Z" fill="#2B3138" stroke="#161A1E" stroke-width="1.5"/>
+      <path d="M365 499 L410 499 L410 506 L365 506 Z" fill="#181C20"/>
+      <ellipse cx="367" cy="490" rx="4" ry="9" fill="#111417" stroke="#454E57" stroke-width="1"/>
+    </g>
+
+    <!-- Tactile Reset Button (Top Left) -->
+    <g id="reset-btn">
+      <rect x="431" y="401" width="14" height="12" rx="1.5" fill="#D5DFE6" stroke="#6F7D87" stroke-width="1"/>
+      <circle cx="438" cy="407" r="3.8" fill="#E34B40" stroke="#992820" stroke-width="0.8"/>
+    </g>
+
+    <!-- Electrolytic Capacitors (Center-Left) -->
+    <g id="capacitors">
+      <!-- Cap 1 -->
+      <ellipse cx="438" cy="477" rx="9" ry="6" fill="#7D8C96" stroke="#49565E" stroke-width="1"/>
+      <rect x="429" y="467" width="18" height="10" fill="url(#metal-silver)" stroke="#5C6B75" stroke-width="1"/>
+      <ellipse cx="438" cy="467" rx="9" ry="5" fill="#E6EEF2" stroke="#687782" stroke-width="1"/>
+      <path d="M430 465 A9 5 0 0 1 446 465 Z" fill="#2A3138"/>
+      <!-- Cap 2 -->
+      <ellipse cx="462" cy="477" rx="9" ry="6" fill="#7D8C96" stroke="#49565E" stroke-width="1"/>
+      <rect x="453" y="467" width="18" height="10" fill="url(#metal-silver)" stroke="#5C6B75" stroke-width="1"/>
+      <ellipse cx="462" cy="467" rx="9" ry="5" fill="#E6EEF2" stroke="#687782" stroke-width="1"/>
+      <path d="M454 465 A9 5 0 0 1 470 465 Z" fill="#2A3138"/>
+    </g>
+
+    <!-- Crystal Oscillator (Silver Oval) -->
+    <rect x="435" y="446" width="20" height="8.5" rx="4.2" fill="url(#metal-silver)" stroke="#62717A" stroke-width="1"/>
+
+    <!-- ATmega328P DIP Microcontroller Chip (Iconic Center-Right) -->
+    <g id="atmega-chip">
+      <!-- Top & Bottom Silver Legs -->
+      <g stroke="#CFDADF" stroke-width="2.2" stroke-linecap="round">
+        <line x1="511" y1="454" x2="511" y2="489"/>
+        <line x1="520" y1="454" x2="520" y2="489"/>
+        <line x1="529" y1="454" x2="529" y2="489"/>
+        <line x1="538" y1="454" x2="538" y2="489"/>
+        <line x1="547" y1="454" x2="547" y2="489"/>
+        <line x1="556" y1="454" x2="556" y2="489"/>
+        <line x1="565" y1="454" x2="565" y2="489"/>
+        <line x1="574" y1="454" x2="574" y2="489"/>
+        <line x1="583" y1="454" x2="583" y2="489"/>
+        <line x1="592" y1="454" x2="592" y2="489"/>
+        <line x1="601" y1="454" x2="601" y2="489"/>
+        <line x1="610" y1="454" x2="610" y2="489"/>
+        <line x1="619" y1="454" x2="619" y2="489"/>
+      </g>
+      <!-- Black Chip Body -->
+      <path d="M504 457 L626 457 L628 484 L502 484 Z" fill="url(#chip-grad)" stroke="#111417" stroke-width="1.4"/>
+      <path d="M502 484 L628 484 L628 488 L502 488 Z" fill="#121518"/>
+      <!-- Orientation Notch -->
+      <path d="M504 466 A4.5 4.5 0 0 1 504 475" fill="#14171A" stroke="#4D555E" stroke-width="1"/>
+      <text x="566" y="473" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#9DA8B3" letter-spacing="0.8">ATMEGA328P</text>
+    </g>
+
+    <!-- ICSP 6-Pin Header (Right Edge) -->
+    <g fill="#D9B44A" stroke="#6B5314" stroke-width="0.6">
+      <rect x="641" y="458" width="3.5" height="3.5"/>
+      <rect x="649" y="458" width="3.5" height="3.5"/>
+      <rect x="641" y="466" width="3.5" height="3.5"/>
+      <rect x="649" y="466" width="3.5" height="3.5"/>
+      <rect x="641" y="474" width="3.5" height="3.5"/>
+      <rect x="649" y="474" width="3.5" height="3.5"/>
+    </g>
+
+    <!-- Onboard SMD LEDs (Green Power LED glowing softly + Amber L/TX/RX) -->
+    <g>
+      <circle cx="608" cy="426" r="5" fill="#4FFF7A" opacity="0.35"/>
+      <rect x="605" y="424" width="6" height="4" rx="1" fill="#6BFF90"/>
+      <rect x="605" y="433" width="6" height="3.5" rx="0.8" fill="#FFB83B"/>
+      <rect x="605" y="440" width="6" height="3.5" rx="0.8" fill="#D49535"/>
+      <text x="615" y="428" font-family="sans-serif" font-size="5.5" fill="#E9F9FA">ON</text>
+    </g>
+
+    <!-- Component Being Soldered! (Through-hole Red LED + Gold Solder Pads at (470, 437)) -->
+    <g id="active-solder-component">
+      <!-- Gold Through-Hole Pads -->
+      <ellipse cx="470" cy="437" rx="5.5" ry="3.5" fill="#F0C954" stroke="#9E791C" stroke-width="1"/>
+      <ellipse cx="486" cy="437" rx="5.5" ry="3.5" fill="#F0C954" stroke="#9E791C" stroke-width="1"/>
+      <!-- Already Soldered Right Leg -->
+      <path d="M483 437 Q486 432 489 437 Z" fill="#D8E2E8"/>
+      <line x1="486" y1="435" x2="484" y2="424" stroke="#D2DCE3" stroke-width="2" stroke-linecap="round"/>
+      <!-- Left Leg Being Soldered -->
+      <line x1="470" y1="436" x2="474" y2="424" stroke="#E8F0F5" stroke-width="2" stroke-linecap="round"/>
+      <!-- Bright Red LED Dome Sitting Upright -->
+      <path d="M471 424 L487 424 L487 416 A8 9 0 0 0 471 416 Z" fill="#FF4747" stroke="#A81E1E" stroke-width="1.3"/>
+      <rect x="469.5" y="423" width="19" height="3.5" rx="1.2" fill="#E02B2B" stroke="#991919" stroke-width="0.9"/>
+      <ellipse cx="476" cy="415" rx="2.5" ry="4" transform="rotate(-12 476 415)" fill="#FFB3B3" opacity="0.75"/>
+    </g>
+  </g>
+
+  <!-- ==================== LAYER 4: SOLDERING IRON CORD ==================== -->
+  <!-- Loops gracefully from the left soldering station to the back of the soldering iron -->
+  <path d="M230 349 C185 335, 168 438, 122 432 C84 427, 74 378, 94 348"
+        fill="none" stroke="#222930" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M230 349 C185 335, 168 438, 122 432 C84 427, 74 378, 94 348"
+        fill="none" stroke="#45505C" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="1 0" opacity="0.45"/>
+
+  <!-- ==================== LAYER 5: ADORABLE HEDGEHOG ==================== -->
+  <g id="layer-hedgehog">
+    <!-- Ground Contact Shadow under Hedgehog -->
+    <ellipse cx="222" cy="442" rx="95" ry="18" fill="#132633" opacity="0.34"/>
+
+    <!-- Far Arm (Left Arm & Paw Holding Silver Solder Wire) -->
+    <g id="hedgehog-left-arm">
+      <!-- Arm -->
+      <path d="M306 336 Q338 336 362 350 Q356 366 330 364 Q306 362 298 352 Z"
+            fill="#E2BE9A" stroke="#9E7654" stroke-width="1.6"/>
+      <!-- Coiled Loops of Silver Solder Wire Held in Paw -->
+      <path d="M366 355 C346 338, 360 315, 378 324 C394 332, 384 358, 366 355"
+            fill="none" stroke="#CFD9E0" stroke-width="2.6"/>
+      <path d="M364 352 C350 336, 366 318, 382 329 C392 336, 382 356, 366 355"
+            fill="none" stroke="#F0F5F8" stroke-width="1.2"/>
+      <!-- Straight Solder Wire Strand Feeding Right to the Solder Point (470, 437)! -->
+      <path d="M366 356 Q420 396 470 437" fill="none" stroke="#DCE5EC" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M366 356 Q420 396 470 437" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" opacity="0.8"/>
+      <!-- Cute Left Pink Paw Pinching Wire -->
+      <ellipse cx="364" cy="356" rx="12" ry="9" transform="rotate(22 364 356)" fill="url(#paw-grad)" stroke="#A66A60" stroke-width="1.5"/>
+      <path d="M369 351 Q374 354 371 359 M363 358 Q368 362 365 365" fill="none" stroke="#A66A60" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Back Quills Layer 1 (Dark Espresso Outer Spikes) -->
+    <path id="quills-outer"
+          d="M266 226
+             L256 196 L236 212 L218 182 L202 204 L178 180 L168 208
+             L138 192 L138 222 L106 216 L116 246 L84 250 L102 278
+             L74 294 L98 314 L74 338 L104 352 L88 380 L118 386
+             L112 414 L144 410 L148 432 L182 426 L210 434
+             L250 385 L278 265 Z"
+          fill="url(#quill-dark)" stroke="#24140D" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <!-- Back Quills Layer 2 (Warm Chestnut Mid Spikes) -->
+    <path id="quills-mid"
+          d="M264 232
+             L248 209 L230 223 L210 198 L196 220 L172 202 L164 226
+             L136 218 L138 242 L110 242 L122 266 L94 274 L114 294
+             L92 314 L116 328 L98 352 L124 360 L116 386 L144 388
+             L146 410 L178 408 L205 418 L244 366 Z"
+          fill="url(#quill-mid)" stroke="#3D2417" stroke-width="1.6" stroke-linejoin="round"/>
+
+    <!-- Individual Tan/Ochre Quill Highlights for Rich Texture -->
+    <g id="quill-highlights" fill="#C4976C" stroke="#4D2F1E" stroke-width="1" stroke-linejoin="round">
+      <polygon points="222,226 244,216 234,235"/>
+      <polygon points="196,225 212,208 212,232"/>
+      <polygon points="168,234 176,212 184,236"/>
+      <polygon points="142,250 144,228 158,250"/>
+      <polygon points="124,274 118,252 138,270"/>
+      <polygon points="116,304 102,286 128,298"/>
+      <polygon points="118,334 102,322 130,328"/>
+      <polygon points="128,364 110,358 138,356"/>
+      <polygon points="148,392 130,390 158,382"/>
+      <!-- Inner secondary light quills -->
+      <polygon points="200,255 216,242 214,262" fill="#D4AC83"/>
+      <polygon points="172,268 184,250 188,272" fill="#D4AC83"/>
+      <polygon points="152,294 156,274 168,294" fill="#D4AC83"/>
+      <polygon points="144,326 140,306 158,322" fill="#D4AC83"/>
+      <polygon points="154,358 144,342 166,352" fill="#D4AC83"/>
+      <polygon points="174,386 164,372 186,378" fill="#D4AC83"/>
+    </g>
+
+    <!-- Hind Feet Resting on Mat -->
+    <g id="hind-feet">
+      <!-- Far Hind Foot -->
+      <ellipse cx="272" cy="436" rx="18" ry="10" transform="rotate(6 272 436)" fill="url(#paw-grad)" stroke="#A66A60" stroke-width="1.6"/>
+      <path d="M284 434 L288 437 M280 439 L285 442" stroke="#A66A60" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- Near Hind Foot -->
+      <ellipse cx="218" cy="441" rx="20" ry="11" transform="rotate(-4 218 441)" fill="url(#paw-grad)" stroke="#A66A60" stroke-width="1.6"/>
+      <path d="M231 438 L236 441 M228 444 L234 446" stroke="#A66A60" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Cream Face, Snout & Chubby Belly -->
+    <path id="hedgehog-body"
+          d="M258 228
+             C292 232, 318 252, 336 276
+             C346 289, 358 297, 356 306
+             C354 316, 338 326, 322 332
+             C326 364, 314 406, 286 426
+             C258 444, 210 444, 186 424
+             C168 408, 174 366, 188 334
+             C202 302, 224 270, 232 252
+             C238 238, 246 227, 258 228 Z"
+          fill="url(#fur-grad)" stroke="#9C7554" stroke-width="2"/>
+
+    <!-- Soft Belly Shading -->
+    <path d="M204 422 C238 436, 274 430, 294 404 C282 426, 242 440, 204 422 Z" fill="#C9A07B" opacity="0.45"/>
+
+    <!-- Cute Rounded Ear -->
+    <g transform="translate(238, 260) rotate(-24)">
+      <ellipse cx="0" cy="0" rx="14" ry="16" fill="#EBD0B2" stroke="#9C7554" stroke-width="1.8"/>
+      <ellipse cx="1" cy="2" rx="8.5" ry="10.5" fill="#EAACA3"/>
+    </g>
+
+    <!-- Little Forehead Quill Tufts Overlapping Brow -->
+    <g fill="#5C3A26" stroke="#362014" stroke-width="1.2" stroke-linejoin="round">
+      <polygon points="242,232 262,216 258,238"/>
+      <polygon points="256,234 278,224 270,242"/>
+      <polygon points="232,244 248,228 248,248"/>
+    </g>
+
+    <!-- Rosy Cheek Blush -->
+    <ellipse cx="290" cy="316" rx="13" ry="7.5" fill="#F09E95" opacity="0.48"/>
+
+    <!-- Cute Focused Smile & Whiskers -->
+    <path d="M337 322 Q325 329 314 323" fill="none" stroke="#5A3C2B" stroke-width="2" stroke-linecap="round"/>
+    <path d="M313 321 Q311 323 313 325" fill="none" stroke="#5A3C2B" stroke-width="1.4" stroke-linecap="round"/>
+    <g stroke="#967458" stroke-width="1.2" stroke-linecap="round" opacity="0.7">
+      <path d="M338 308 Q322 308 310 313"/>
+      <path d="M336 313 Q321 316 312 321"/>
+    </g>
+
+    <!-- Glossy Button Nose -->
+    <g transform="translate(356, 303) rotate(-14)">
+      <ellipse cx="0" cy="0" rx="8.5" ry="6.8" fill="#2A1F1B"/>
+      <ellipse cx="-2.2" cy="-2.2" rx="3" ry="1.6" fill="#FFFFFF" opacity="0.8"/>
+    </g>
+
+    <!-- Safety Goggles & Focused Expressive Eyes! -->
+    <g id="safety-goggles">
+      <!-- Elastic Strap Wrapping Back Around Head -->
+      <path d="M278 272 Q238 258 192 252 L195 264 Q238 270 278 282 Z" fill="#32414F" stroke="#1E2832" stroke-width="1.5"/>
+
+      <!-- Far Eye (Behind Far Lens) -->
+      <circle cx="326" cy="274" r="6" fill="#1F1815"/>
+      <circle cx="324" cy="271.5" r="2" fill="#FFFFFF"/>
+
+      <!-- Far Goggle Frame & Lens -->
+      <ellipse cx="324" cy="272" rx="12" ry="14" transform="rotate(-6 324 272)" fill="url(#goggle-lens)" stroke="#39789E" stroke-width="4.2"/>
+      <ellipse cx="324" cy="272" rx="12" ry="14" transform="rotate(-6 324 272)" fill="none" stroke="#E0A84B" stroke-width="1.4"/>
+      <line x1="319" y1="264" x2="327" y2="279" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+
+      <!-- Goggle Nose Bridge -->
+      <path d="M308 274 Q314 270 318 273" fill="none" stroke="#E0A84B" stroke-width="3.5" stroke-linecap="round"/>
+
+      <!-- Near Eye (Looking Down-Right at the Soldering Tip) -->
+      <circle cx="299" cy="282" r="8" fill="#1F1815"/>
+      <circle cx="296" cy="278.5" r="2.8" fill="#FFFFFF"/>
+      <circle cx="302.5" cy="284.5" r="1.3" fill="#FFFFFF" opacity="0.8"/>
+
+      <!-- Near Goggle Frame & Translucent Cyan Lens -->
+      <ellipse cx="295" cy="280" rx="16.5" ry="17.5" transform="rotate(-8 295 280)" fill="url(#goggle-lens)" stroke="#39789E" stroke-width="5"/>
+      <ellipse cx="295" cy="280" rx="16.5" ry="17.5" transform="rotate(-8 295 280)" fill="none" stroke="#E0A84B" stroke-width="1.8"/>
+      <!-- Crisp Diagonal Lens Reflections -->
+      <path d="M286 271 L296 289" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+      <path d="M293 268 L302 284" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/>
+      <!-- Brass Strap Rivet -->
+      <circle cx="277" cy="278" r="3" fill="#E0A84B" stroke="#7A561B" stroke-width="1"/>
+    </g>
+
+    <!-- Near Arm (Behind Soldering Iron Handle) -->
+    <path d="M238 358 Q272 356 318 372 Q324 390 296 396 Q256 402 232 384 Z"
+          fill="#E8C9A8" stroke="#9C7554" stroke-width="1.8"/>
+  </g>
+
+  <!-- ==================== LAYER 6: SOLDERING IRON & RIGHT PAW ==================== -->
+  <g id="layer-soldering-iron">
+    <!-- Soldering Iron Positioned so Local (160, 0) Touches World (470, 437)! -->
+    <g transform="translate(320, 382) rotate(20.14)">
+      <!-- Cord Strain Relief Boot -->
+      <path d="M-96 -4 L-78 -6.5 L-78 6.5 L-96 4 Z" fill="#232930" stroke="#14181C" stroke-width="1.2"/>
+      <!-- Ergonomic Orange Handle Body -->
+      <path d="M-78 -7.5 L28 -10.5 Q34 -10.5 34 -4 L34 4 Q34 10.5 28 10.5 L-78 7.5 Z"
+            fill="url(#iron-handle)" stroke="#7A340B" stroke-width="1.6"/>
+      <!-- Handle Top Highlight -->
+      <line x1="-70" y1="-4.5" x2="22" y2="-6.5" stroke="#FFC485" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+      <!-- Black Rubberized Grip Zone -->
+      <rect x="-24" y="-10.5" width="46" height="21" rx="4" fill="url(#iron-grip)" stroke="#14181D" stroke-width="1.4"/>
+      <!-- Grip Ridges -->
+      <g stroke="#5E6A75" stroke-width="1.3" opacity="0.6">
+        <line x1="-16" y1="-8" x2="-16" y2="8"/>
+        <line x1="-9" y1="-8" x2="-9" y2="8"/>
+        <line x1="-2" y1="-8" x2="-2" y2="8"/>
+        <line x1="5" y1="-8" x2="5" y2="8"/>
+        <line x1="12" y1="-8" x2="12" y2="8"/>
+      </g>
+      <!-- Heat Guard Collar -->
+      <rect x="30" y="-12.5" width="11" height="25" rx="3" fill="#E6B245" stroke="#855E14" stroke-width="1.4"/>
+      <!-- Stainless Steel Heater Barrel -->
+      <path d="M41 -5.5 L128 -4.2 L128 4.2 L41 5.5 Z" fill="url(#metal-silver)" stroke="#5C6A73" stroke-width="1.3"/>
+      <!-- Barrel Cooling Vent Slots -->
+      <g fill="#4A565E">
+        <rect x="52" y="-2.2" width="6" height="4.4" rx="1.8"/>
+        <rect x="64" y="-2.2" width="6" height="4.4" rx="1.8"/>
+        <rect x="76" y="-2.2" width="6" height="4.4" rx="1.8"/>
+      </g>
+      <!-- Glowing Heated Conical Soldering Tip -->
+      <path d="M128 -4.2 L160 0 L128 4.2 Z" fill="url(#iron-tip)" stroke="#9C541C" stroke-width="1" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Hedgehog's Right Pink Paw Wrapping Over the Iron Grip -->
+    <g id="hedgehog-right-paw">
+      <!-- Palm Base -->
+      <ellipse cx="315" cy="386" rx="14" ry="12" transform="rotate(18 315 386)" fill="url(#paw-grad)" stroke="#A66A60" stroke-width="1.5"/>
+      <!-- Cute Curled Fingers Over Top of Grip -->
+      <ellipse cx="311" cy="376" rx="5.5" ry="7.5" transform="rotate(20 311 376)" fill="#F3C1B8" stroke="#A66A60" stroke-width="1.3"/>
+      <ellipse cx="319" cy="378" rx="5.5" ry="7.5" transform="rotate(20 319 378)" fill="#F3C1B8" stroke="#A66A60" stroke-width="1.3"/>
+      <ellipse cx="327" cy="381" rx="5" ry="7" transform="rotate(22 327 381)" fill="#F3C1B8" stroke="#A66A60" stroke-width="1.3"/>
+      <!-- Little Thumb Underneath -->
+      <ellipse cx="316" cy="395" rx="7" ry="4.5" transform="rotate(10 316 395)" fill="#E6A99F" stroke="#A66A60" stroke-width="1.3"/>
+    </g>
+  </g>
+
+  <!-- ==================== LAYER 7: MOLTEN SOLDER, SPARKS, SMOKE & LIGHTING ==================== -->
+  <g id="layer-effects">
+    <!-- Warm Ambient Glow Around Active Solder Joint -->
+    <circle cx="470" cy="437" r="46" fill="url(#solder-ambient)" pointer-events="none"/>
+
+    <!-- Molten Shiny Silver Solder Bead -->
+    <g filter="url(#glow-hot)">
+      <path d="M465 438 Q470 430 475 438 Q470 441 465 438 Z" fill="#FFF8D6"/>
+      <circle cx="470" cy="436.5" r="3.2" fill="#FFFFFF"/>
+    </g>
+
+    <!-- Tiny Warm Golden Solder Sparks -->
+    <g fill="#FFE484" filter="url(#glow-hot)">
+      <circle cx="458" cy="428" r="1.8"/>
+      <circle cx="481" cy="429" r="1.5"/>
+      <circle cx="464" cy="422" r="1.2"/>
+      <circle cx="477" cy="443" r="1.4"/>
+      <path d="M462 433 L455 430 M476 432 L483 428" stroke="#FFD059" stroke-width="1.3" stroke-linecap="round"/>
+    </g>
+
+    <!-- Delicate Curling Wisps of Flux Smoke -->
+    <g id="solder-smoke" filter="url(#smoke-blur)" fill="none" stroke-linecap="round">
+      <!-- Primary Smoke Ribbon -->
+      <path d="M470 431 C462 402, 488 380, 474 348 C460 316, 496 292, 482 254 C472 228, 496 205, 506 182"
+            stroke="url(#smoke-fade)" stroke-width="9" opacity="0.72"/>
+      <!-- Secondary Delicate Curl -->
+      <path d="M472 430 C482 408, 464 388, 484 362 C502 338, 476 310, 496 278 C508 258, 498 232, 514 212"
+            stroke="url(#smoke-fade)" stroke-width="5.5" opacity="0.58"/>
+      <!-- Fine Inner Wisp -->
+      <path d="M469 428 C466 410, 478 394, 472 374 C466 352, 486 336, 478 312"
+            stroke="#FFFFFF" stroke-width="2.5" opacity="0.45"/>
+    </g>
+
+    <!-- Cozy Overhead Desk Lamp Light Overlay -->
+    <rect x="0" y="0" width="800" height="600" fill="url(#lamp-glow)" pointer-events="none"/>
+  </g>
+</svg>
