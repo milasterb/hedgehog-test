@@ -17,7 +17,7 @@ Použití:
 Pokusy useknuté limitem tokenů (no_svg + finish_reason "length") se podle
 pravidla testu opakují s vyšším limitem, stejně pro všechny modely:
   python generate.py --retry-truncated --max-tokens 32000 --estimate   kolik to max. bude stát
-  python generate.py --retry-truncated --max-tokens 32000              spustí opakování
+  python generate.py --retry-truncated --max-tokens 32000 --parallel 10   spustí opakování naráz
 Původní useknutý pokus zůstane v manifestu (truncated_attempts) i v raw/.
 
 Jen standardní knihovna, nic se neinstaluje.
@@ -32,7 +32,9 @@ import sys
 import time
 import urllib.error
 import urllib.request
+import threading
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -220,7 +222,72 @@ def cmd_estimate(only, max_tokens, retry_truncated):
     print(f"Dosud utraceno podle manifestu: ${spent:.2f}")
 
 
-def cmd_generate(only=None, max_tokens=MAX_TOKENS, retry_truncated=False):
+def run_attempt(key, m, run, prev, max_tokens, redo, log):
+    """Jeden pokus: zavolá API, uloží SVG a raw odpověď, vrátí záznam do manifestu."""
+    mid = m["id"]
+    out_dir = RESULTS / slug(mid)
+    raw_dir = RAW / slug(mid)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    tag = f"{m.get('label', mid)} run{run}"
+
+    rec = {"model": mid, "label": m.get("label", mid), "run": run,
+           "max_tokens": max_tokens,
+           "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    history = list((prev or {}).get("truncated_attempts", []))
+    if redo:
+        # useknutý pokus: zopakovat s vyšším limitem, původní zachovat v záznamu
+        old_limit = prev.get("max_tokens", MAX_TOKENS)
+        h = {k: prev.get(k) for k in ("completion_tokens", "cost_usd", "provider",
+                                       "seconds", "timestamp")}
+        h["max_tokens"] = old_limit
+        history.append(h)
+        old_raw = raw_dir / f"run{run}.json"
+        if old_raw.exists():
+            old_raw.replace(raw_dir / f"run{run}.truncated-{old_limit}.json")
+        log(f"{tag}: useknutý při {old_limit} tokenech, opakuji s {max_tokens}…")
+    else:
+        log(f"{tag}: generuji…")
+    if history:
+        rec["truncated_attempts"] = history
+
+    t0 = time.time()
+    try:
+        resp = call_model(key, mid, max_tokens)
+    except RuntimeError as e:
+        rec.update(status="error", error=str(e), seconds=round(time.time() - t0, 1))
+        log(f"{tag}: CHYBA {e}")
+        return rec, 0.0
+
+    (raw_dir / f"run{run}.json").write_text(
+        json.dumps(resp, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    choice = (resp.get("choices") or [{}])[0]
+    text = (choice.get("message") or {}).get("content") or ""
+    usage = resp.get("usage") or {}
+    cost = float(usage.get("cost") or 0)
+
+    svg = extract_svg(text)
+    if svg is None:
+        status = "no_svg"
+    else:
+        status = "ok" if is_valid_xml(svg) else "invalid_xml"
+        (out_dir / f"run{run}.svg").write_text(svg, encoding="utf-8")
+
+    rec.update(status=status,
+               finish_reason=choice.get("finish_reason"),
+               provider=resp.get("provider"),
+               prompt_tokens=usage.get("prompt_tokens"),
+               completion_tokens=usage.get("completion_tokens"),
+               cost_usd=round(cost, 5),
+               seconds=round(time.time() - t0, 1))
+    note = "  (zase useknuto limitem)" if is_truncated(rec) else ""
+    log(f"{tag}: {status}  ({rec['completion_tokens']} tokenů, ${cost:.4f}, "
+        f"{rec['seconds']} s){note}")
+    return rec, cost
+
+
+def cmd_generate(only=None, max_tokens=MAX_TOKENS, retry_truncated=False, parallel=1):
     load_env()
     key = os.environ.get("OPENROUTER_API_KEY")
     if not key:
@@ -233,88 +300,51 @@ def cmd_generate(only=None, max_tokens=MAX_TOKENS, retry_truncated=False):
             sys.exit(f"Model {only} není v models.json.")
 
     man = load_manifest()
-    total_cost = 0.0
 
-    for m in models:
-        mid = m["id"]
-        out_dir = RESULTS / slug(mid)
-        raw_dir = RAW / slug(mid)
-        out_dir.mkdir(parents=True, exist_ok=True)
-        raw_dir.mkdir(parents=True, exist_ok=True)
-        print(f"\n== {m.get('label', mid)} ({mid})")
+    tasks = []
+    for m, run in pending_attempts(models, man, retry_truncated):
+        prev = man["attempts"].get(f"{m['id']}#{run}")
+        redo = bool(retry_truncated and prev and is_truncated(prev))
+        if redo and max_tokens <= prev.get("max_tokens", MAX_TOKENS):
+            sys.exit(f"Pro --retry-truncated nastav --max-tokens vyšší než "
+                     f"{prev.get('max_tokens', MAX_TOKENS)}.")
+        mt = max_tokens
+        if prev and prev["status"] == "error":
+            # pokus, který spadl na chybě API, zopakovat se stejným limitem jako předtím
+            mt = max(max_tokens, prev.get("max_tokens", 0))
+        tasks.append((m, run, prev, redo, mt))
 
-        for run in range(1, RUNS + 1):
-            rec_key = f"{mid}#{run}"
-            prev = man["attempts"].get(rec_key)
-            redo = retry_truncated and prev and is_truncated(prev)
-            if prev and prev["status"] in ("ok", "invalid_xml", "no_svg") and not redo:
-                print(f"   run{run}: hotovo dřív ({prev['status']}), přeskakuji")
-                continue
+    if not tasks:
+        print("Není co generovat, všechny pokusy jsou hotové.")
+        return
 
-            rec = {"model": mid, "label": m.get("label", mid), "run": run,
-                   "max_tokens": max_tokens,
-                   "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds")}
-            if redo:
-                # useknutý pokus: zopakovat s vyšším limitem, ale původní zachovat v záznamu
-                old_limit = prev.get("max_tokens", MAX_TOKENS)
-                if max_tokens <= old_limit:
-                    sys.exit(f"Pro --retry-truncated nastav --max-tokens vyšší než {old_limit}.")
-                history = prev.get("truncated_attempts", [])
-                history.append({k: prev.get(k) for k in
-                                ("max_tokens", "completion_tokens", "cost_usd",
-                                 "provider", "seconds", "timestamp")})
-                history[-1]["max_tokens"] = old_limit
-                rec["truncated_attempts"] = history
-                old_raw = raw_dir / f"run{run}.json"
-                if old_raw.exists():
-                    old_raw.replace(raw_dir / f"run{run}.truncated-{old_limit}.json")
-                print(f"   run{run}: useknutý při {old_limit} tokenech, opakuji s {max_tokens}…",
-                      flush=True)
-            else:
-                print(f"   run{run}: generuji…", flush=True)
+    print(f"Spouštím {len(tasks)} pokus(ů), souběžně {max(1, parallel)}, "
+          f"limit {max_tokens} tokenů.\n")
+    lock = threading.Lock()
 
-            t0 = time.time()
-            try:
-                resp = call_model(key, mid, max_tokens)
-            except RuntimeError as e:
-                rec.update(status="error", error=str(e), seconds=round(time.time() - t0, 1))
-                man["attempts"][rec_key] = rec
-                save_manifest(man)
-                print(f"   run{run}: CHYBA {e}")
-                continue
+    def log(msg):
+        with lock:
+            print(f"   {msg}", flush=True)
 
-            (raw_dir / f"run{run}.json").write_text(
-                json.dumps(resp, indent=2, ensure_ascii=False), encoding="utf-8")
-
-            choice = (resp.get("choices") or [{}])[0]
-            text = (choice.get("message") or {}).get("content") or ""
-            usage = resp.get("usage") or {}
-            cost = float(usage.get("cost") or 0)
-            total_cost += cost
-
-            svg = extract_svg(text)
-            if svg is None:
-                status = "no_svg"
-            else:
-                status = "ok" if is_valid_xml(svg) else "invalid_xml"
-                (out_dir / f"run{run}.svg").write_text(svg, encoding="utf-8")
-
-            rec.update(status=status,
-                       finish_reason=choice.get("finish_reason"),
-                       provider=resp.get("provider"),
-                       prompt_tokens=usage.get("prompt_tokens"),
-                       completion_tokens=usage.get("completion_tokens"),
-                       cost_usd=round(cost, 5),
-                       seconds=round(time.time() - t0, 1))
-            man["attempts"][rec_key] = rec
+    def work(task):
+        m, run, prev, redo, mt = task
+        rec, cost = run_attempt(key, m, run, prev, mt, redo, log)
+        with lock:
+            man["attempts"][f"{m['id']}#{run}"] = rec
             save_manifest(man)
-            print(f"   run{run}: {status}  ({rec['completion_tokens']} tokenů, "
-                  f"${cost:.4f}, {rec['seconds']} s)")
+        return cost
 
-    print(f"\nHotovo. Útrata v tomto spuštění: ${total_cost:.4f}")
+    t0 = time.time()
+    with ThreadPoolExecutor(max_workers=max(1, parallel)) as ex:
+        total_cost = sum(ex.map(work, tasks))
+
+    print(f"\nHotovo za {time.time() - t0:.0f} s. Útrata v tomto spuštění: ${total_cost:.4f}")
     errs = [k for k, v in man["attempts"].items() if v["status"] == "error"]
     if errs:
         print(f"Pokusy s chybou ({len(errs)}) se zopakují při dalším spuštění: {', '.join(errs)}")
+    trunc = [k for k, v in man["attempts"].items() if is_truncated(v)]
+    if trunc:
+        print(f"Stále useknuté limitem ({len(trunc)}): {', '.join(trunc)}")
 
 
 def main():
@@ -328,6 +358,8 @@ def main():
     ap.add_argument("--retry-truncated", action="store_true",
                     help="zopakuje pokusy useknuté limitem (no_svg + finish_reason=length); "
                          "vyžaduje vyšší --max-tokens")
+    ap.add_argument("--parallel", type=int, default=1, metavar="N",
+                    help="kolik pokusů posílat souběžně (výchozí 1)")
     ap.add_argument("--estimate", action="store_true",
                     help="spočítá nejhorší možnou cenu pokusů, které by se teď spustily (zdarma)")
     args = ap.parse_args()
@@ -339,7 +371,7 @@ def main():
     elif args.estimate:
         cmd_estimate(args.only, args.max_tokens, args.retry_truncated)
     else:
-        cmd_generate(args.only, args.max_tokens, args.retry_truncated)
+        cmd_generate(args.only, args.max_tokens, args.retry_truncated, args.parallel)
 
 
 if __name__ == "__main__":
